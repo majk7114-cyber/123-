@@ -118,18 +118,32 @@
           <div class="group-index"><span>03</span><div><b>FUTURE & PARTICIPATION</b><small>직접 경험해 볼 기회에 대한 생각</small></div></div>
           <section class="question featured-question" data-step="8">
             <div class="feature-top"><span>QUESTION 08 / KEY QUESTION</span><span class="feature-star">✳</span></div>
-            <h3>취업준비 과정에서 AI를 활용한 포트폴리오 제작 또는<br class="desktop-only"> 실제 회사의 문제를 해결해 보는 프로젝트 기회가 있다면<br class="desktop-only"> 참여할 의향이 있으신가요?</h3>
-            <p class="q-caption">실무 경험을 쌓고, 결과물을 직접 만들어 보는 기회를 가정해 주세요.</p>
+            <h3>막막한 취업 준비 과정을 AI로 단축하고,<br class="desktop-only"> 나만의 결과물까지 남길 수 있는 간단한 활동이 있다면<br class="desktop-only"> 참여할 의향이 있으신가요?</h3>
+            <p class="q-caption">완성도가 높지 않더라도, 나만의 포트폴리오 초안이나 직무 역량 정리본을 손에 쥐게 된다고 생각해 주세요.</p>
             <div class="intent-list">{% for v in ["적극적으로 참여하고 싶다","기회가 있다면 참여하고 싶다","구체적인 내용에 따라 결정하겠다","별로 관심이 없다","참여할 의향이 없다"] %}<label class="intent-option"><input type="radio" name="q9_intent" value="{{v}}" required><span class="intent-bullet"></span><b>{{v}}</b><span class="intent-arrow">↗</span></label>{% endfor %}</div>
             <label class="open-field"><span>WHY / 참여 이유</span><textarea name="q9_reason" rows="3" placeholder="참여하고 싶은 이유 또는 참여하기 어려운 이유를 알려주세요."></textarea></label>
             <label class="open-field"><span>WHAT / 경험하고 싶은 분야</span><textarea name="q9_field" rows="3" placeholder="예: 사무자동화, 데이터 분석, 웹 개발, 제조업 업무 개선 등"></textarea></label>
           </section>
           <section class="question" data-step="9">
-            <div class="q-meta"><span>QUESTION 09</span><span class="q-optional">OPTIONAL</span></div>
+            <div class="q-meta"><span>QUESTION 09</span><span class="q-optional">REQUIRED</span></div>
             <h3>AI 활용 교육이나 실무 프로젝트에<br class="desktop-only"> 기대하는 점이 있나요?</h3>
             <p class="q-caption">배우고 싶은 것, 걱정되는 점, 원하는 진행 방식 등 무엇이든 좋습니다.</p>
             <label class="open-field"><span>ANYTHING ELSE / 자유 의견</span><textarea name="q10_opinion" rows="5" placeholder="당신의 생각을 자유롭게 남겨주세요."></textarea></label>
           </section>
+          <section class="question" data-step="10">
+            <div class="q-meta"><span>QUESTION 10</span><span class="q-optional">OPTIONAL</span></div>
+            <h3>설문 참여 감사 선물과 추가 혜택을<br class="desktop-only"> 받아보실 연락처를 남겨주세요.</h3>
+            <p class="q-caption">
+              • 설문 완료 시 <strong>2,000원 상당의 기프티콘</strong>을 보내드립니다.<br>
+              • 추후 간단한 인터뷰 안내를 위해 <strong>별도로 연락을 드릴 수 있으며</strong>, 참여 시 <strong>AI 활용 교육 무료 제공 및 추첨을 통한 추가적인 혜택</strong>을 드립니다.
+            </p>
+
+            <label class="open-field">
+              <span>CONTACT / 휴대폰 번호 (기프티콘 발송 및 안내용)</span>
+              <input type="tel" name="q10_contact" placeholder="예: 010-1234-5678 (혜택 발송 및 안내 외 다른 용도로 사용되지 않습니다)">
+            </label>
+          </section>
+
         </div>
         <div class="submit-section"><div class="submit-symbol">A<span>/</span>I</div><div class="submit-copy"><span>END OF QUESTIONNAIRE</span><h3>당신의 생각이<br><em>다음 변화를 만듭니다.</em></h3><p>마지막으로 응답을 확인하고 제출해 주세요.<br>참여해 주셔서 진심으로 감사합니다.</p></div><button class="submit-btn" type="submit">응답 제출하기 <span>↗</span></button><small>SUBMITTING MEANS YOU AGREE TO PARTICIPATE IN THIS SURVEY.</small></div>
       </form>
