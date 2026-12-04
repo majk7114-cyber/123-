@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>AI / HUMAN — 인식과 미래에 관한 조사</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+<body class="survey-body">
+<div class="grain"></div><div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<header class="topbar">
+  <a class="wordmark" href="#"><span class="wordmark-symbol">A<span>/</span>I</span><span class="wordmark-name">FIELDNOTES<small>RESEARCH PROJECT 026</small></span></a>
+  <div class="topbar-right"><span class="live-dot"></span><span>OPEN RESEARCH</span><span class="topbar-divider"></span><span>KR / 2026</span></div>
+</header>
+<main class="page-wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="kicker"><span class="kicker-line"></span> THE HUMAN × AI STUDY <span class="kicker-index">NO. 001 — 2026</span></div>
+      <h1>AI가 바꾸는 세상,<br><em>당신의 생각은</em><br>어떤가요<span class="hero-period">?</span></h1>
+      <p class="hero-desc">기술의 속도보다 중요한 것은 사람들의 생각입니다.<br>AI를 바라보는 시선과 일하는 방식의 변화에 대한<br>당신의 솔직한 이야기를 들려주세요.</p>
+      <div class="hero-cta-row"><a href="#surveyStart" class="start-link">설문 시작하기 <span>↘</span></a><div class="hero-facts"><span><b>05–07</b> MIN</span><i></i><span><b>10</b> QUESTIONS</span><i></i><span><b>100%</b> YOUR VOICE</span></div></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="art-orbit orbit-1"></div><div class="art-orbit orbit-2"></div><div class="art-orbit orbit-3"></div>
+      <div class="art-cross cross-1">+</div><div class="art-cross cross-2">+</div>
+      <div class="art-core"><span class="core-eyebrow">HUMAN<br>INTELLIGENCE</span><strong>H<span>×</span>AI</strong><span class="core-bottom">A NEW POINT OF VIEW</span></div>
+      <div class="art-label label-top">FIG. 01 <span>CO-EXISTENCE</span></div><div class="art-label label-bottom">PEOPLE / TECHNOLOGY / TOMORROW</div>
+      <div class="art-orbit-dot"></div>
+    </div>
+    <div class="hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 — 10</span></div>
+  </section>
+
+  <section class="survey-area" id="surveyStart">
+    <aside class="survey-rail">
+      <div class="rail-sticky">
+        <div class="rail-label">YOUR RESPONSE</div>
+        <div class="rail-progress"><div class="rail-progress-fill" id="progressBar"></div></div>
+        <div class="rail-count"><strong id="progressText">00</strong><span>/ 08</span></div>
+        <p>필수 질문에 답변하면<br>진행률이 업데이트됩니다.</p>
+        <div class="rail-steps"><span class="rail-step active">01 <i>인식과 경험</i></span><span class="rail-step">02 <i>일과 사회</i></span><span class="rail-step">03 <i>미래와 참여</i></span></div>
+        <div class="rail-note">YOUR VOICE<br>MATTERS.</div>
+      </div>
+    </aside>
+    <div class="survey-content">
+      <div class="survey-heading"><div><span class="section-overline">THE QUESTIONNAIRE / 2026</span><h2>먼저, 지금의 생각을<br><em>들려주세요.</em></h2></div><div class="heading-mark">A<span>·</span>I<br><small>STUDY</small></div></div>
+      {% with messages=get_flashed_messages() %}{% if messages %}<div class="alert">{% for m in messages %}{{m}}{% endfor %}</div>{% endif %}{% endwith %}
+      <form method="post" id="surveyForm"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="question-group">
+          <div class="group-index"><span>01</span><div><b>PERCEPTION & EXPERIENCE</b><small>AI를 바라보는 시선과 사용 경험</small></div></div>
+          <section class="question" data-step="1">
+            <div class="q-meta"><span>QUESTION 01</span><span class="q-required">REQUIRED</span></div>
+            <h3>인공지능 툴(ChatGPT, Gemini 등)에 대해<br class="desktop-only"> 어떻게 생각하시나요?</h3>
+            <p class="q-caption">현재 느끼는 생각과 가장 가까운 답변을 선택해 주세요.</p>
+            <div class="choice-grid six">
+            {% for v in ["매우 긍정적이다","긍정적인 편이다","보통이다","부정적인 편이다","매우 부정적이다","별다른 생각이 없다"] %}
+              <label class="choice-tile"><input type="radio" name="q1" value="{{v}}" required><span class="choice-index">0{{loop.index}}</span><span class="choice-label">{{v}}</span><span class="choice-arrow">↗</span></label>
+            {% endfor %}
+            </div>
+          </section>
+          <section class="question" data-step="2">
+            <div class="q-meta"><span>QUESTION 02</span><span class="q-required">REQUIRED</span></div>
+            <h3>인공지능 툴을 사용하시나요?</h3>
+            <p class="q-caption">사용 경험에 따라 이어지는 질문이 달라집니다.</p>
+            <div class="choice-stack">
+            {% for v in ["현재 사용하고 있다","사용한 적은 있지만 현재는 사용하지 않는다","사용해 본 적이 없다"] %}
+              <label class="choice-row"><input type="radio" name="q2_use" value="{{v}}" required><span class="custom-radio"></span><span>{{v}}</span><b>↗</b></label>
+            {% endfor %}
+            </div>
+            <div id="usageDetails" class="conditional-panel" hidden>
+              <div class="conditional-head"><span class="conditional-tag">ADDITIONAL QUESTIONS</span><b>사용 경험에 대해 조금 더 알려주세요.</b></div>
+              <div class="sub-question"><h4><span>2—1</span> 사용 빈도는 어느 정도인가요?</h4>
+                <div class="choice-grid frequency">{% for v in ["거의 매일","주 3~4회","주 1~2회","월 1~3회","필요할 때만 사용"] %}<label class="mini-choice"><input type="radio" name="q2_frequency" value="{{v}}"><span>{{v}}</span></label>{% endfor %}</div>
+              </div>
+              <div class="sub-question"><h4><span>2—2</span> 주로 어떤 목적으로 사용하시나요? <small>복수 선택 가능</small></h4>
+                <div class="purpose-grid">{% for v in ["정보 검색 및 자료 조사","문서 작성 및 요약","업무 효율화","코딩 및 프로그램 제작","학습 및 자기계발","이미지 및 콘텐츠 제작","번역 및 외국어","기타"] %}<label class="purpose-option"><input type="checkbox" name="q3_purpose" value="{{v}}"><span class="check-square">✓</span>{{v}}</label>{% endfor %}</div>
+                <input class="line-input" name="q3_other" placeholder="기타 목적이 있다면 입력해 주세요.">
+              </div>
+            </div>
+          </section>
+          <section class="question" data-step="3">
+            <div class="q-meta"><span>QUESTION 03</span><span class="q-required">REQUIRED</span></div>
+            <h3>AI가 제공하는 답변이나 정보를<br class="desktop-only"> 얼마나 신뢰하시나요?</h3>
+            <p class="q-caption">AI의 답변을 확인하고 활용하는 평소 기준을 생각해 주세요.</p>
+            <div class="trust-scale">{% for v in ["전혀 신뢰하지 않는다","별로 신뢰하지 않는다","보통이다","어느 정도 신뢰한다","매우 신뢰한다"] %}<label><input type="radio" name="q4_trust" value="{{v}}" required><span class="scale-number">0{{loop.index}}</span><span class="scale-dot"></span><small>{{v}}</small></label>{% endfor %}</div>
+          </section>
+        </div>
+        <div class="question-group">
+          <div class="group-index"><span>02</span><div><b>WORK & SOCIETY</b><small>일하는 방식과 사회의 변화</small></div></div>
+          <section class="question" data-step="4">
+            <div class="q-meta"><span>QUESTION 04</span><span class="q-required">REQUIRED</span></div>
+            <h3>현재 본인이 속한 직장 또는 관심 있는 업계에서<br class="desktop-only"> 생성형 AI를 얼마나 활용한다고 생각하시나요?</h3>
+            <div class="choice-stack">{% for v in ["매우 적극적으로 활용한다","어느 정도 활용한다","일부 업무에서만 활용한다","거의 활용하지 않는다","전혀 활용하지 않는다","잘 모르겠다"] %}<label class="choice-row"><input type="radio" name="q5_workplace" value="{{v}}" required><span class="custom-radio"></span><span>{{v}}</span><b>↗</b></label>{% endfor %}</div>
+          </section>
+          <section class="question" data-step="5">
+            <div class="q-meta"><span>QUESTION 05</span><span class="q-required">REQUIRED</span></div>
+            <h3>AI와 관련된 긍정적 또는 부정적인 뉴스를<br class="desktop-only"> 접한 기억이 있으신가요?</h3>
+            <div class="choice-stack">{% for v in ["긍정적인 뉴스와 부정적인 뉴스를 모두 접했다","긍정적인 뉴스만 접했다","부정적인 뉴스만 접했다","관련 뉴스를 접한 기억이 없다"] %}<label class="choice-row"><input type="radio" name="q6_news" value="{{v}}" required><span class="custom-radio"></span><span>{{v}}</span><b>↗</b></label>{% endfor %}</div>
+            <div class="open-response-grid">
+              <label><span class="response-label"><i class="response-dot positive"></i> POSITIVE STORY</span><b>기억에 남는 긍정적인 사례</b><textarea name="q6_positive" rows="3" placeholder="AI가 긍정적인 변화를 만든 사례가 있다면 적어주세요."></textarea></label>
+              <label><span class="response-label"><i class="response-dot negative"></i> NEGATIVE STORY</span><b>기억에 남는 부정적인 사례</b><textarea name="q6_negative" rows="3" placeholder="우려되거나 부정적이라고 느낀 사례를 적어주세요."></textarea></label>
+            </div>
+          </section>
+          <section class="question" data-step="6">
+            <div class="q-meta"><span>QUESTION 06</span><span class="q-required">REQUIRED</span></div>
+            <h3>AI의 발전이 향후 일자리와 직무에<br class="desktop-only"> 어떤 영향을 줄 것이라고 생각하시나요?</h3>
+            <div class="choice-stack">{% for v in ["기존 일자리가 상당 부분 감소할 것이다","일부 직무가 대체되지만 새로운 직무도 생길 것이다","기존 업무의 효율성이 높아질 것이다","새로운 산업과 일자리가 더 많이 만들어질 것이다","큰 영향은 없을 것이다","잘 모르겠다"] %}<label class="choice-row"><input type="radio" name="q7_impact" value="{{v}}" required><span class="custom-radio"></span><span>{{v}}</span><b>↗</b></label>{% endfor %}</div>
+            <label class="open-field"><span>YOUR REASON / OPTIONAL</span><textarea name="q7_reason" rows="3" placeholder="그렇게 생각하는 이유가 있다면 자유롭게 작성해 주세요."></textarea></label>
+          </section>
+          <section class="question" data-step="7">
+            <div class="q-meta"><span>QUESTION 07</span><span class="q-required">REQUIRED</span></div>
+            <h3>앞으로 취업 및 직장생활에서 AI 활용 능력이<br class="desktop-only"> 얼마나 중요해질까요?</h3>
+            <div class="choice-grid importance">{% for v in ["매우 중요해질 것이다","어느 정도 중요해질 것이다","현재와 비슷할 것이다","별로 중요하지 않을 것이다","전혀 중요하지 않을 것이다"] %}<label class="importance-card"><input type="radio" name="q8_importance" value="{{v}}" required><span class="importance-no">0{{loop.index}}</span><b>{{v}}</b><span class="importance-check">＋</span></label>{% endfor %}</div>
+          </section>
+        </div>
+        <div class="question-group">
+          <div class="group-index"><span>03</span><div><b>FUTURE & PARTICIPATION</b><small>직접 경험해 볼 기회에 대한 생각</small></div></div>
+          <section class="question featured-question" data-step="8">
+            <div class="feature-top"><span>QUESTION 08 / KEY QUESTION</span><span class="feature-star">✳</span></div>
+            <h3>취업준비 과정에서 AI를 활용한 포트폴리오 제작 또는<br class="desktop-only"> 실제 회사의 문제를 해결해 보는 프로젝트 기회가 있다면<br class="desktop-only"> 참여할 의향이 있으신가요?</h3>
+            <p class="q-caption">실무 경험을 쌓고, 결과물을 직접 만들어 보는 기회를 가정해 주세요.</p>
+            <div class="intent-list">{% for v in ["적극적으로 참여하고 싶다","기회가 있다면 참여하고 싶다","구체적인 내용에 따라 결정하겠다","별로 관심이 없다","참여할 의향이 없다"] %}<label class="intent-option"><input type="radio" name="q9_intent" value="{{v}}" required><span class="intent-bullet"></span><b>{{v}}</b><span class="intent-arrow">↗</span></label>{% endfor %}</div>
+            <label class="open-field"><span>WHY / 참여 이유</span><textarea name="q9_reason" rows="3" placeholder="참여하고 싶은 이유 또는 참여하기 어려운 이유를 알려주세요."></textarea></label>
+            <label class="open-field"><span>WHAT / 경험하고 싶은 분야</span><textarea name="q9_field" rows="3" placeholder="예: 사무자동화, 데이터 분석, 웹 개발, 제조업 업무 개선 등"></textarea></label>
+          </section>
+          <section class="question" data-step="9">
+            <div class="q-meta"><span>QUESTION 09</span><span class="q-optional">OPTIONAL</span></div>
+            <h3>AI 활용 교육이나 실무 프로젝트에<br class="desktop-only"> 기대하는 점이 있나요?</h3>
+            <p class="q-caption">배우고 싶은 것, 걱정되는 점, 원하는 진행 방식 등 무엇이든 좋습니다.</p>
+            <label class="open-field"><span>ANYTHING ELSE / 자유 의견</span><textarea name="q10_opinion" rows="5" placeholder="당신의 생각을 자유롭게 남겨주세요."></textarea></label>
+          </section>
+        </div>
+        <div class="submit-section"><div class="submit-symbol">A<span>/</span>I</div><div class="submit-copy"><span>END OF QUESTIONNAIRE</span><h3>당신의 생각이<br><em>다음 변화를 만듭니다.</em></h3><p>마지막으로 응답을 확인하고 제출해 주세요.<br>참여해 주셔서 진심으로 감사합니다.</p></div><button class="submit-btn" type="submit">응답 제출하기 <span>↗</span></button><small>SUBMITTING MEANS YOU AGREE TO PARTICIPATE IN THIS SURVEY.</small></div>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="footer-brand">A<span>/</span>I FIELDNOTES</div><span>AN INDEPENDENT RESEARCH ON HUMAN & ARTIFICIAL INTELLIGENCE</span><span>© 2026</span></footer>
+<script>
+const form=document.getElementById('surveyForm'), details=document.getElementById('usageDetails');
+function toggleUsage(){const v=document.querySelector('input[name="q2_use"]:checked');const show=!!v&&v.value!=="사용해 본 적이 없다";details.hidden=!show;details.querySelectorAll('input,textarea').forEach(x=>{x.disabled=!show;if(!show){x.checked=false;x.value=x.type==='checkbox'||x.type==='radio'?x.value:'';}});}
+document.querySelectorAll('input[name="q2_use"]').forEach(x=>x.addEventListener('change',toggleUsage));toggleUsage();
+const requiredNames=['q1','q2_use','q4_trust','q5_workplace','q6_news','q7_impact','q8_importance','q9_intent'];
+function updateProgress(){let done=requiredNames.filter(n=>form.querySelector(`[name="${n}"]:checked`)).length;document.getElementById('progressText').textContent=String(done).padStart(2,'0');document.getElementById('progressBar').style.height=(done/requiredNames.length*100)+'%';document.querySelectorAll('.rail-step').forEach((el,i)=>el.classList.toggle('active',done>=i*3+1));}
+form.addEventListener('change',updateProgress);updateProgress();
+form.addEventListener('submit',e=>{const missing=requiredNames.find(n=>!form.querySelector(`[name="${n}"]:checked`));if(missing){e.preventDefault();form.querySelector(`[name="${missing}"]`).scrollIntoView({behavior:'smooth',block:'center'});}});
+</script>
+</body></html>
