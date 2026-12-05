@@ -1,9 +1,9 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d1c">
 
 <title>AI / HUMAN — 인식과 미래</title>
@@ -11,8 +11,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
 <style>
 :root {
@@ -24,7 +22,6 @@
     --muted: #8d9bb4;
     --lime: #c8ff62;
     --blue: #76a9ff;
-    --danger: #ff7777;
 }
 
 * {
@@ -55,6 +52,8 @@ button, input, textarea, select {
     margin: auto;
 }
 
+/* HEADER */
+
 .topbar {
     padding: 24px 0;
     border-bottom: 1px solid var(--line);
@@ -82,6 +81,8 @@ button, input, textarea, select {
     color: var(--muted);
     letter-spacing: 2px;
 }
+
+/* HERO */
 
 .hero {
     padding: 76px 0 55px;
@@ -131,6 +132,8 @@ button, input, textarea, select {
     background: rgba(255,255,255,.025);
 }
 
+/* PROGRESS */
+
 .progress-area {
     position: sticky;
     top: 0;
@@ -164,6 +167,8 @@ button, input, textarea, select {
     transition: width .25s;
 }
 
+/* SECTION */
+
 .section-heading {
     margin: 55px 0 20px;
 }
@@ -185,6 +190,8 @@ button, input, textarea, select {
     font-size: 13px;
     margin: 0;
 }
+
+/* QUESTION */
 
 .question {
     background: linear-gradient(145deg, rgba(20,33,57,.96), rgba(13,23,40,.96));
@@ -223,13 +230,20 @@ button, input, textarea, select {
     margin-left: 5px;
 }
 
+.sub-question {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* OPTIONS */
+
 .options {
     display: grid;
     gap: 10px;
 }
 
 .option {
-    position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
@@ -263,6 +277,8 @@ button, input, textarea, select {
     font-size: 14px;
 }
 
+/* INPUT */
+
 .text-input,
 .select-input,
 .textarea-input {
@@ -287,7 +303,7 @@ button, input, textarea, select {
 }
 
 .textarea-input {
-    min-height: 120px;
+    min-height: 130px;
     resize: vertical;
 }
 
@@ -296,33 +312,16 @@ button, input, textarea, select {
     color: #71809a;
 }
 
-.conditional {
-    display: none;
-    margin-top: 17px;
-    padding: 20px;
-    background: rgba(0,0,0,.15);
-    border-radius: 12px;
-    border: 1px solid var(--line);
-}
-
-.conditional.show {
-    display: block;
-}
-
 .other-input {
     display: none;
-    margin-top: 10px;
+    margin-top: 12px;
 }
 
 .other-input.show {
     display: block;
 }
 
-.split-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-}
+/* FIELD */
 
 .field-label {
     display: block;
@@ -332,8 +331,14 @@ button, input, textarea, select {
 }
 
 .field-group {
-    margin-bottom: 16px;
+    margin-bottom: 18px;
 }
+
+.field-group:last-child {
+    margin-bottom: 0;
+}
+
+/* CONSENT */
 
 .consent-box {
     border: 1px solid var(--line);
@@ -369,6 +374,8 @@ button, input, textarea, select {
     accent-color: var(--lime);
 }
 
+/* SUBMIT */
+
 .submit-area {
     margin: 40px 0 80px;
     padding: 30px;
@@ -402,6 +409,14 @@ button, input, textarea, select {
     transform: translateY(-2px);
 }
 
+.submit-button:disabled {
+    opacity: .6;
+    cursor: wait;
+    transform: none;
+}
+
+/* FOOTER */
+
 .footer {
     padding: 30px 0;
     border-top: 1px solid var(--line);
@@ -410,6 +425,8 @@ button, input, textarea, select {
     text-align: center;
     font-family: 'DM Mono', monospace;
 }
+
+/* MOBILE */
 
 @media(max-width:600px) {
     .container {
@@ -426,10 +443,6 @@ button, input, textarea, select {
 
     .question {
         padding: 21px 17px;
-    }
-
-    .split-grid {
-        grid-template-columns: 1fr;
     }
 
     .section-heading h2 {
@@ -454,6 +467,8 @@ button, input, textarea, select {
 
 <main class="container">
 
+    <!-- INTRO -->
+
     <section class="hero">
         <div class="eyebrow">AI & HUMANITY / SURVEY 001</div>
 
@@ -475,117 +490,128 @@ button, input, textarea, select {
         <div class="hero-info">
             <div class="info-chip">01 · AI 인식</div>
             <div class="info-chip">02 · AI 활용</div>
-            <div class="info-chip">03 · 미래 변화</div>
-            <div class="info-chip">04 · 교육과 프로젝트</div>
+            <div class="info-chip">03 · 사회 변화</div>
+            <div class="info-chip">04 · 미래 교육</div>
         </div>
     </section>
+
+    <!-- PROGRESS -->
 
     <div class="progress-area">
         <div class="container">
             <div class="progress-meta">
                 <span>YOUR PROGRESS</span>
-                <span id="progressText">0 / 9</span>
+                <span id="progressText">0 / 6</span>
             </div>
+
             <div class="progress-track">
                 <div class="progress-fill" id="progressFill"></div>
             </div>
         </div>
     </div>
 
-    <form method="POST" action="{{ url_for('survey') }}" id="surveyForm">
+    <form method="POST"
+          action="{{ url_for('survey') }}"
+          id="surveyForm">
 
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
 
-        <!-- SECTION 01 -->
+        <!-- PART 01 -->
 
         <div class="section-heading">
             <div class="section-number">PART 01 / PERCEPTION</div>
-            <h2>AI에 대한 인식</h2>
-            <p>인공지능을 바라보는 여러분의 생각을 알아봅니다.</p>
+            <h2>AI에 대한 인식과 활용</h2>
+            <p>인공지능을 바라보는 생각과 실제 활용 경험을 알아봅니다.</p>
         </div>
 
         <!-- Q1 -->
 
         <div class="question">
+
             <div class="question-title">
-                Q1. 현재 인공지능(AI)에 대해 어떻게 생각하시나요?
-                <span class="required">필수</span>
+                Q1. 현재 AI에 대해 어떻게 생각하시며, 앞으로 우리 사회에 어떤 영향을 미칠 것이라고 생각하시나요?
+                <span class="required">필수 · 복수 선택</span>
+            </div>
+
+            <div class="question-desc">
+                AI에 대한 전반적인 인식과 기대 또는 우려를 선택해 주세요.
             </div>
 
             <div class="options">
                 {% for item in [
-                    '매우 긍정적이다',
-                    '긍정적인 편이다',
-                    '보통이다',
-                    '부정적인 편이다',
-                    '매우 부정적이다'
+                    '매우 긍정적이며 미래에 큰 도움이 될 것 같다',
+                    '긍정적이며 다양한 분야에서 활용될 것 같다',
+                    '기대와 우려가 모두 존재한다',
+                    '일자리 감소 및 인간의 역할 축소가 우려된다',
+                    '개인정보 및 정보 신뢰성 문제가 우려된다',
+                    '아직 AI에 대해 잘 모르거나 판단하기 어렵다',
+                    '기타'
                 ] %}
                 <label class="option">
-                    <input type="radio" name="q1" value="{{ item }}" required>
+                    <input type="checkbox"
+                           name="q1_perception"
+                           value="{{ item }}"
+                           onchange="toggleOther('q1_perception','q1Other')">
                     <span>{{ item }}</span>
                 </label>
                 {% endfor %}
             </div>
+
+            <div class="other-input" id="q1Other">
+                <input type="text"
+                       name="q1_perception_other"
+                       class="text-input"
+                       placeholder="기타 의견을 입력해 주세요."
+                       maxlength="300">
+            </div>
+
         </div>
 
         <!-- Q2 -->
 
         <div class="question">
+
             <div class="question-title">
-                Q2. AI 서비스를 사용해 본 경험이 있나요?
+                Q2. AI 서비스를 얼마나 활용하고 있으며, 주로 어떤 목적으로 사용하시나요?
                 <span class="required">필수</span>
+            </div>
+
+            <div class="question-desc">
+                사용 빈도 하나와 활용 목적을 하나 이상 선택해 주세요.
+            </div>
+
+            <div class="sub-question">
+                ① AI 사용 빈도
             </div>
 
             <div class="options">
                 {% for item in [
-                    '자주 사용한다',
+                    '매일 사용한다',
+                    '주 3~4회 사용한다',
+                    '주 1~2회 사용한다',
                     '가끔 사용한다',
-                    '몇 번 사용해 본 적 있다',
+                    '사용해 본 적은 있지만 현재는 사용하지 않는다',
                     '사용해 본 적이 없다'
                 ] %}
                 <label class="option">
                     <input type="radio"
-                           name="q2_use"
+                           name="q2_frequency"
                            value="{{ item }}"
-                           required
-                           onchange="toggleUsage()">
+                           required>
                     <span>{{ item }}</span>
                 </label>
                 {% endfor %}
             </div>
 
-            <div class="conditional" id="usageDetails">
-                <div class="question-title">
-                    Q2-1. AI를 얼마나 자주 사용하시나요?
-                </div>
-
-                <div class="options">
-                    {% for item in [
-                        '매일 사용한다',
-                        '주 3~4회',
-                        '주 1~2회',
-                        '월 1~3회',
-                        '필요할 때만 사용한다'
-                    ] %}
-                    <label class="option">
-                        <input type="radio"
-                               name="q2_frequency"
-                               value="{{ item }}">
-                        <span>{{ item }}</span>
-                    </label>
-                    {% endfor %}
-                </div>
+            <div class="sub-question" style="margin-top:25px;">
+                ② 주된 활용 목적
             </div>
-        </div>
 
-        <!-- Q3 -->
-
-        <div class="question">
-            <div class="question-title">
-                Q3. 주로 어떤 목적으로 AI를 사용하시나요?
-                <span class="required">필수</span>
+            <div class="question-desc">
+                복수 선택 가능합니다.
             </div>
-            <div class="question-desc">복수 선택 가능합니다.</div>
 
             <div class="options">
                 {% for item in [
@@ -594,141 +620,91 @@ button, input, textarea, select {
                     '업무 및 학습 보조',
                     '코딩 및 프로그램 개발',
                     '이미지·영상·콘텐츠 제작',
+                    '데이터 분석 및 업무 자동화',
                     '아이디어 및 기획',
-                    '번역 및 외국어 학습',
-                    '기타'
+                    '기타',
+                    '아직 활용 목적이 없다'
                 ] %}
                 <label class="option">
-                    <input type="checkbox" name="q3_purpose" value="{{ item }}">
+                    <input type="checkbox"
+                           name="q2_purpose"
+                           value="{{ item }}"
+                           onchange="toggleOther('q2_purpose','q2Other')">
                     <span>{{ item }}</span>
                 </label>
                 {% endfor %}
             </div>
+
+            <div class="other-input" id="q2Other">
+                <input type="text"
+                       name="q2_purpose_other"
+                       class="text-input"
+                       placeholder="기타 활용 목적을 입력해 주세요."
+                       maxlength="300">
+            </div>
+
+        </div>
+
+        <!-- PART 02 -->
+
+        <div class="section-heading">
+            <div class="section-number">PART 02 / SOCIAL IMPACT</div>
+            <h2>AI와 사회의 변화</h2>
+            <p>AI가 업무와 사회에 미칠 영향에 대한 생각을 알아봅니다.</p>
+        </div>
+
+        <!-- Q3 -->
+
+        <div class="question">
+
+            <div class="question-title">
+                Q3. AI가 현재와 미래의 업무 및 사회에 어떤 영향을 미칠 것이라고 생각하시나요?
+                <span class="required">필수 · 복수 선택</span>
+            </div>
+
+            <div class="question-desc">
+                AI의 활용과 사회적 변화에 대한 생각을 모두 선택해 주세요.
+            </div>
+
+            <div class="options">
+                {% for item in [
+                    '업무 자동화로 생산성과 효율성이 높아질 것이다',
+                    'AI를 활용하는 사람과 그렇지 않은 사람의 경쟁력 차이가 커질 것이다',
+                    '기존 일자리와 직업이 AI로 대체될 것이다',
+                    'AI와 인간이 협업하는 새로운 업무 형태가 확대될 것이다',
+                    'AI를 활용한 새로운 직업과 사업 기회가 증가할 것이다',
+                    '교육과 학습 방식이 크게 변화할 것이다',
+                    '개인정보 및 AI 결과물의 신뢰성 문제가 커질 것이다',
+                    '사회 전반에 긍정적인 변화보다 부정적인 영향이 클 것이다',
+                    '아직 AI가 사회에 미칠 영향을 판단하기 어렵다',
+                    '기타'
+                ] %}
+                <label class="option">
+                    <input type="checkbox"
+                           name="q3_impact"
+                           value="{{ item }}"
+                           onchange="toggleOther('q3_impact','q3Other')">
+                    <span>{{ item }}</span>
+                </label>
+                {% endfor %}
+            </div>
+
+            <div class="other-input" id="q3Other">
+                <input type="text"
+                       name="q3_impact_other"
+                       class="text-input"
+                       placeholder="기타 의견을 입력해 주세요."
+                       maxlength="300">
+            </div>
+
         </div>
 
         <!-- Q4 -->
 
         <div class="question">
+
             <div class="question-title">
-                Q4. AI가 제공하는 정보와 결과물을 얼마나 신뢰하시나요?
-                <span class="required">필수</span>
-            </div>
-
-            <div class="options">
-                {% for item in [
-                    '매우 신뢰한다',
-                    '어느 정도 신뢰한다',
-                    '상황에 따라 다르다',
-                    '별로 신뢰하지 않는다',
-                    '전혀 신뢰하지 않는다'
-                ] %}
-                <label class="option">
-                    <input type="radio" name="q4_trust" value="{{ item }}" required>
-                    <span>{{ item }}</span>
-                </label>
-                {% endfor %}
-            </div>
-        </div>
-
-        <!-- SECTION 02 -->
-
-        <div class="section-heading">
-            <div class="section-number">PART 02 / REAL WORLD</div>
-            <h2>AI와 실제 사회</h2>
-            <p>현실의 업무와 사회에서 AI가 미치는 영향을 알아봅니다.</p>
-        </div>
-
-        <!-- Q5 -->
-
-        <div class="question">
-            <div class="question-title">
-                Q5. 현재 직장이나 일상에서 AI를 활용하고 있나요?
-                <span class="required">필수</span>
-            </div>
-
-            <div class="options">
-                {% for item in [
-                    '업무에서 적극적으로 활용하고 있다',
-                    '업무에서 가끔 활용하고 있다',
-                    '개인적인 용도로만 활용하고 있다',
-                    '활용하고 싶지만 방법을 모른다',
-                    '아직 활용하지 않고 있다',
-                    '해당 사항 없음'
-                ] %}
-                <label class="option">
-                    <input type="radio" name="q5_workplace" value="{{ item }}" required>
-                    <span>{{ item }}</span>
-                </label>
-                {% endfor %}
-            </div>
-        </div>
-
-        <!-- Q6 -->
-
-        <div class="question">
-            <div class="question-title">
-                Q6. AI와 관련된 뉴스나 사례 중 가장 관심 있는 분야는 무엇인가요?
-                <span class="required">필수</span>
-            </div>
-            <div class="question-desc">복수 선택 가능합니다.</div>
-
-            <div class="options">
-                {% for item in [
-                    'AI로 인한 일자리 변화 및 대체',
-                    'AI를 활용한 기업 업무 자동화',
-                    'AI 기반 창업 및 신규 서비스',
-                    'AI 기술 발전과 미래 사회',
-                    'AI를 활용한 개인 생산성 향상',
-                    'AI의 윤리 및 개인정보 문제',
-                    'AI를 활용한 교육 및 학습',
-                    '기타'
-                ] %}
-                <label class="option">
-                    <input type="checkbox" name="q6_news" value="{{ item }}">
-                    <span>{{ item }}</span>
-                </label>
-                {% endfor %}
-            </div>
-        </div>
-
-        <!-- Q7 -->
-
-        <div class="question">
-            <div class="question-title">
-                Q7. 앞으로 AI가 일자리와 직업 환경에 어떤 영향을 미칠 것이라고 생각하시나요?
-                <span class="required">필수</span>
-            </div>
-
-            <div class="options">
-                {% for item in [
-                    '대부분의 직업이 AI로 대체될 것이다',
-                    '일부 업무만 AI로 대체될 것이다',
-                    'AI와 인간이 협업하는 형태가 될 것이다',
-                    '새로운 직업과 기회가 더 많이 생길 것이다',
-                    '현재와 큰 차이가 없을 것이다',
-                    '잘 모르겠다'
-                ] %}
-                <label class="option">
-                    <input type="radio" name="q7_impact" value="{{ item }}" required>
-                    <span>{{ item }}</span>
-                </label>
-                {% endfor %}
-            </div>
-        </div>
-
-        <!-- SECTION 03 -->
-
-        <div class="section-heading">
-            <div class="section-number">PART 03 / FUTURE</div>
-            <h2>AI와 나의 미래</h2>
-            <p>AI 시대에 필요한 역량과 참여 가능성을 알아봅니다.</p>
-        </div>
-
-        <!-- Q8 -->
-
-        <div class="question">
-            <div class="question-title">
-                Q8. 앞으로 AI 활용 능력이 개인의 경쟁력에 얼마나 중요하다고 생각하시나요?
+                Q4. 앞으로 AI 활용 능력이 개인의 경쟁력에 얼마나 중요하다고 생각하시나요?
                 <span class="required">필수</span>
             </div>
 
@@ -741,18 +717,31 @@ button, input, textarea, select {
                     '전혀 중요하지 않다'
                 ] %}
                 <label class="option">
-                    <input type="radio" name="q8_importance" value="{{ item }}" required>
+                    <input type="radio"
+                           name="q4_importance"
+                           value="{{ item }}"
+                           required>
                     <span>{{ item }}</span>
                 </label>
                 {% endfor %}
             </div>
+
         </div>
 
-        <!-- Q9 -->
+        <!-- PART 03 -->
+
+        <div class="section-heading">
+            <div class="section-number">PART 03 / LEARNING & FUTURE</div>
+            <h2>AI 교육과 미래 가능성</h2>
+            <p>앞으로 배우고 싶은 분야와 참여 의향을 알아봅니다.</p>
+        </div>
+
+        <!-- Q5 -->
 
         <div class="question">
+
             <div class="question-title">
-                Q9. AI 활용 교육이나 실무 프로젝트에서 가장 배우고 싶은 것은 무엇인가요?
+                Q5. AI 활용 교육이나 실무 프로젝트에서 가장 배우고 싶은 것은 무엇인가요?
                 <span class="required">필수 · 복수 선택</span>
             </div>
 
@@ -773,29 +762,30 @@ button, input, textarea, select {
                 ] %}
                 <label class="option">
                     <input type="checkbox"
-                           name="q10_learning"
+                           name="q5_learning"
                            value="{{ item }}"
-                           onchange="toggleLearningOther()">
+                           onchange="toggleOther('q5_learning','q5Other')">
                     <span>{{ item }}</span>
                 </label>
                 {% endfor %}
             </div>
 
-            <div class="other-input" id="learningOther">
-                <input
-                    type="text"
-                    class="text-input"
-                    name="q10_learning_other"
-                    placeholder="기타 배우고 싶은 분야를 입력해 주세요."
-                    maxlength="300">
+            <div class="other-input" id="q5Other">
+                <input type="text"
+                       name="q5_learning_other"
+                       class="text-input"
+                       placeholder="기타 배우고 싶은 분야를 입력해 주세요."
+                       maxlength="300">
             </div>
+
         </div>
 
-        <!-- Q10 -->
+        <!-- Q6 -->
 
         <div class="question">
+
             <div class="question-title">
-                Q10. AI 활용 교육이나 실무 프로젝트에 참여할 기회가 있다면 어떻게 생각하시나요?
+                Q6. AI 활용 교육이나 실무 프로젝트에 참여할 기회가 있다면 어떻게 생각하시나요?
                 <span class="required">필수</span>
             </div>
 
@@ -808,29 +798,36 @@ button, input, textarea, select {
                     '현재는 참여 의향이 없다'
                 ] %}
                 <label class="option">
-                    <input type="radio" name="q9_intent" value="{{ item }}" required>
+                    <input type="radio"
+                           name="q6_intent"
+                           value="{{ item }}"
+                           required>
                     <span>{{ item }}</span>
                 </label>
                 {% endfor %}
             </div>
+
         </div>
 
-        <!-- Q11 -->
+        <!-- Q7 -->
 
         <div class="question">
+
             <div class="question-title">
-                추가 의견을 남겨주세요.
+                Q7. AI에 대해 추가로 하고 싶은 이야기가 있나요?
                 <span class="optional">선택</span>
             </div>
+
             <div class="question-desc">
                 AI에 대한 생각, 배우고 싶은 내용, 프로젝트 아이디어 등 자유롭게 작성해 주세요.
             </div>
 
             <textarea
                 class="textarea-input"
-                name="q10_opinion"
+                name="q7_opinion"
                 placeholder="자유롭게 의견을 작성해 주세요."
                 maxlength="3000"></textarea>
+
         </div>
 
         <!-- PERSONAL INFORMATION -->
@@ -842,29 +839,39 @@ button, input, textarea, select {
         </div>
 
         <div class="question">
+
             <div class="question-title">
                 추가 정보 입력
-                <span class="optional">모두 선택</span>
+                <span class="optional">선택사항</span>
             </div>
 
             <div class="question-desc">
-                이름, 나이, 연락처는 선택사항입니다. 입력하지 않아도 설문 제출이 가능합니다.
+                이름, 연령대, 연락처는 선택사항입니다.
+                입력하지 않아도 설문 제출이 가능합니다.
             </div>
 
             <div class="field-group">
-                <label class="field-label" for="respondent_name">이름</label>
-                <input
-                    type="text"
-                    id="respondent_name"
-                    name="name"
-                    class="text-input"
-                    placeholder="이름을 입력해 주세요."
-                    maxlength="50">
+                <label class="field-label" for="respondent_name">
+                    이름
+                </label>
+
+                <input type="text"
+                       id="respondent_name"
+                       name="name"
+                       class="text-input"
+                       placeholder="이름을 입력해 주세요."
+                       maxlength="50">
             </div>
 
             <div class="field-group">
-                <label class="field-label" for="respondent_age">연령대</label>
-                <select name="age" id="respondent_age" class="select-input">
+                <label class="field-label" for="respondent_age">
+                    연령대
+                </label>
+
+                <select name="age"
+                        id="respondent_age"
+                        class="select-input">
+
                     <option value="">선택하지 않음</option>
                     <option value="10대">10대</option>
                     <option value="20대">20대</option>
@@ -872,31 +879,37 @@ button, input, textarea, select {
                     <option value="40대">40대</option>
                     <option value="50대">50대</option>
                     <option value="60대 이상">60대 이상</option>
+
                 </select>
             </div>
 
             <div class="field-group">
-                <label class="field-label" for="respondent_phone">연락처</label>
-                <input
-                    type="tel"
-                    id="respondent_phone"
-                    name="phone"
-                    class="text-input"
-                    placeholder="010-0000-0000"
-                    maxlength="20"
-                    autocomplete="tel">
+                <label class="field-label" for="respondent_phone">
+                    연락처
+                </label>
+
+                <input type="tel"
+                       id="respondent_phone"
+                       name="phone"
+                       class="text-input"
+                       placeholder="010-0000-0000"
+                       maxlength="20"
+                       autocomplete="tel">
             </div>
+
         </div>
 
-        <!-- CONSENT -->
+        <!-- PRIVACY CONSENT -->
 
         <div class="question">
+
             <div class="question-title">
                 개인정보 수집 및 이용 동의
                 <span class="optional">선택</span>
             </div>
 
             <div class="consent-box">
+
                 <div class="consent-title">
                     개인정보 수집 및 이용 안내
                 </div>
@@ -905,20 +918,25 @@ button, input, textarea, select {
                     수집 항목: 이름, 연령대, 연락처<br>
                     수집 목적: 응답자 정보 확인 및 설문 관련 관리<br>
                     보유 기간: 수집 목적 달성 후 지체 없이 파기<br><br>
+
                     개인정보 제공에 동의하지 않아도 설문에 참여할 수 있습니다.
                     동의하지 않는 경우 해당 개인정보는 입력하지 않는 것을 권장합니다.
                 </div>
 
                 <label class="consent-check">
-                    <input
-                        type="checkbox"
-                        name="privacy_consent"
-                        value="yes">
-                    <span>개인정보 수집 및 이용에 동의합니다. (선택)</span>
+                    <input type="checkbox"
+                           name="privacy_consent"
+                           value="yes">
+
+                    <span>
+                        개인정보 수집 및 이용에 동의합니다. (선택)
+                    </span>
                 </label>
+
             </div>
 
             <div class="consent-box">
+
                 <div class="consent-title">
                     AI 교육 및 실무 프로젝트 안내 수신 동의
                 </div>
@@ -926,18 +944,23 @@ button, input, textarea, select {
                 <div class="consent-desc">
                     향후 AI 활용 교육, 실무 프로젝트, 포트폴리오 제작 및
                     관련 프로그램에 대한 안내를 연락처로 전달할 수 있습니다.<br><br>
+
                     동의하지 않아도 설문 참여에는 아무런 제한이 없습니다.
                     이 동의는 개인정보 수집 동의와 별개입니다.
                 </div>
 
                 <label class="consent-check">
-                    <input
-                        type="checkbox"
-                        name="education_consent"
-                        value="yes">
-                    <span>AI 교육 및 실무 프로젝트 관련 안내 수신에 동의합니다. (선택)</span>
+                    <input type="checkbox"
+                           name="education_consent"
+                           value="yes">
+
+                    <span>
+                        AI 교육 및 실무 프로젝트 관련 안내 수신에 동의합니다. (선택)
+                    </span>
                 </label>
+
             </div>
+
         </div>
 
         <!-- SUBMIT -->
@@ -966,59 +989,41 @@ button, input, textarea, select {
 
 <script>
 
-// Q2 사용 경험에 따른 추가 질문 표시
+// 기타 입력창 표시
 
-function toggleUsage() {
-    const selected = document.querySelector(
-        'input[name="q2_use"]:checked'
-    );
+function toggleOther(groupName, boxId) {
 
-    const detail = document.getElementById('usageDetails');
-
-    if (!selected) return;
-
-    const isUnused = selected.value === '사용해 본 적이 없다';
-
-    detail.classList.toggle('show', !isUnused);
-
-    if (isUnused) {
-        document.querySelectorAll(
-            'input[name="q2_frequency"]'
-        ).forEach(el => el.checked = false);
-    }
-}
-
-// Q9 기타 입력창
-
-function toggleLearningOther() {
     const checked = Array.from(
-        document.querySelectorAll('input[name="q10_learning"]:checked')
+        document.querySelectorAll(
+            `input[name="${groupName}"]:checked`
+        )
     );
 
-    const hasOther = checked.some(el => el.value === '기타');
+    const hasOther = checked.some(
+        el => el.value === '기타'
+    );
 
-    const other = document.getElementById('learningOther');
+    const box = document.getElementById(boxId);
 
-    other.classList.toggle('show', hasOther);
+    box.classList.toggle('show', hasOther);
 
     if (!hasOther) {
-        other.querySelector('input').value = '';
+        const input = box.querySelector('input');
+        if (input) input.value = '';
     }
 }
+
 
 // 진행률 표시
 
 const requiredNames = [
-    'q1',
-    'q2_use',
-    'q3_purpose',
-    'q4_trust',
-    'q5_workplace',
-    'q6_news',
-    'q7_impact',
-    'q8_importance',
-    'q10_learning',
-    'q9_intent'
+    'q1_perception',
+    'q2_frequency',
+    'q2_purpose',
+    'q3_impact',
+    'q4_importance',
+    'q5_learning',
+    'q6_intent'
 ];
 
 function updateProgress() {
@@ -1031,13 +1036,16 @@ function updateProgress() {
             `[name="${name}"]`
         );
 
-        const selected = Array.from(elements).some(el => el.checked);
+        const selected = Array.from(elements).some(
+            el => el.checked
+        );
 
         if (selected) completed++;
 
     });
 
-    const percent = completed / requiredNames.length * 100;
+    const percent =
+        completed / requiredNames.length * 100;
 
     document.getElementById('progressFill').style.width =
         percent + '%';
@@ -1046,67 +1054,77 @@ function updateProgress() {
         completed + ' / ' + requiredNames.length;
 }
 
+
+// 이벤트 등록
+
 document.querySelectorAll(
     '#surveyForm input, #surveyForm textarea, #surveyForm select'
 ).forEach(el => {
+
     el.addEventListener('change', updateProgress);
     el.addEventListener('input', updateProgress);
+
 });
 
-// 제출 전 검증
 
-document.getElementById('surveyForm').addEventListener('submit', function(e) {
+// 필수 복수 선택 검증
 
-    const learning = document.querySelectorAll(
-        'input[name="q10_learning"]:checked'
+function validateCheckbox(name, message) {
+
+    const selected = document.querySelectorAll(
+        `input[name="${name}"]:checked`
     );
 
-    if (learning.length === 0) {
-        e.preventDefault();
+    if (selected.length === 0) {
 
-        alert('Q9. 배우고 싶은 분야를 하나 이상 선택해 주세요.');
+        alert(message);
 
-        document.querySelector(
-            'input[name="q10_learning"]'
-        ).closest('.question').scrollIntoView({
+        const first = document.querySelector(
+            `input[name="${name}"]`
+        );
+
+        first.closest('.question').scrollIntoView({
             behavior: 'smooth',
             block: 'center'
         });
 
-        return;
+        return false;
     }
 
-    const selected = document.querySelector(
-        'input[name="q2_use"]:checked'
-    );
+    return true;
+}
 
-    if (selected && selected.value !== '사용해 본 적이 없다') {
 
-        const frequency = document.querySelector(
-            'input[name="q2_frequency"]:checked'
-        );
+// 제출 검증 및 중복 제출 방지
 
-        if (!frequency) {
-            e.preventDefault();
+document.getElementById('surveyForm').addEventListener(
+    'submit',
+    function(e) {
 
-            alert('Q2-1. AI 사용 빈도를 선택해 주세요.');
+        const checks = [
+            ['q1_perception', 'Q1. AI에 대한 생각을 하나 이상 선택해 주세요.'],
+            ['q2_purpose', 'Q2. AI 활용 목적을 하나 이상 선택해 주세요.'],
+            ['q3_impact', 'Q3. AI가 사회에 미칠 영향을 하나 이상 선택해 주세요.'],
+            ['q5_learning', 'Q5. 배우고 싶은 분야를 하나 이상 선택해 주세요.']
+        ];
 
-            document.getElementById('usageDetails').scrollIntoView({
-                behavior: 'smooth',
-                block: 'center'
-            });
+        for (const [name, message] of checks) {
 
-            return;
+            if (!validateCheckbox(name, message)) {
+                e.preventDefault();
+                return;
+            }
+
         }
+
+        const submitButton =
+            this.querySelector('.submit-button');
+
+        submitButton.disabled = true;
+        submitButton.textContent = '제출 중입니다...';
+
     }
-
-    // 중복 제출 방지
-    const button = this.querySelector('.submit-button');
-
-    button.disabled = true;
-    button.textContent = '제출 중입니다...';
-
-});
+);
 
 updateProgress();
 
