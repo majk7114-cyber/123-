@@ -1,8 +1,384 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d1c"><title>Survey Studio — 관리자</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}"><style>
-.admin-main{max-width:1180px;margin:0 auto;padding:34px 28px}.admin-header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.admin-header h1{font-size:clamp(28px,4vw,42px);margin:8px 0}.admin-header p{color:#8290a9}.public-link-panel{background:#111c32;border:1px solid #2b3a54;border-radius:18px;padding:22px;margin:28px 0}.public-link-panel h2{margin:5px 0 14px}.url-row{display:flex;gap:10px}.url-row input{flex:1;min-width:0;background:#091222;border:1px solid #34435d;color:#dce7f8;border-radius:10px;padding:14px;font-size:15px}.url-row button,.admin-action{border:0;border-radius:10px;background:#d7f36a;color:#101827;font-weight:800;padding:0 18px;cursor:pointer}.admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0}.admin-stat{background:#111c32;border:1px solid #2b3a54;border-radius:16px;padding:20px}.admin-stat span{color:#94a1b7;font-size:13px}.admin-stat strong{display:block;font-size:32px;margin-top:10px;color:#f3f6fc}.admin-section{background:#111c32;border:1px solid #2b3a54;border-radius:18px;padding:22px;margin-top:18px}.admin-section h2{margin:4px 0 16px}.admin-controls{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.admin-controls form{display:flex;gap:10px;align-items:center}.admin-controls select{background:#091222;color:#e9eef8;border:1px solid #34435d;border-radius:9px;padding:11px}.admin-action{padding:12px 18px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.admin-table{width:100%;border-collapse:collapse}.admin-table th,.admin-table td{text-align:left;padding:13px 10px;border-bottom:1px solid #293750;font-size:14px}.admin-table th{color:#94a1b7;font-weight:600}.admin-table td{color:#e4eaf4}.admin-foot{color:#66748c;font-size:11px;letter-spacing:2px;margin-top:36px}.admin-top-links{display:flex;gap:10px;align-items:center}.admin-top-links a{color:#d7f36a;text-decoration:none}.state-pill{display:inline-block;padding:6px 10px;border-radius:99px;background:#263b32;color:#a9edbd;font-size:12px}.state-off{background:#402b31;color:#ffb8bf}.alert{margin:14px 0;padding:12px;background:#263b32;border-radius:10px;color:#d7f3df}@media(max-width:700px){.admin-main{padding:22px 15px}.admin-header{display:block}.admin-top-links{margin-top:15px}.admin-stats{grid-template-columns:1fr 1fr}.url-row{flex-direction:column}.url-row button{padding:13px}.admin-controls{align-items:flex-start}.admin-controls form{width:100%}.admin-controls form select{flex:1}.admin-table th:nth-child(1),.admin-table td:nth-child(1){display:none}}
-</style></head><body class="admin-body"><main class="admin-main"><header class="admin-header"><div><span class="eyebrow">AI / HUMAN FIELDNOTES · ADMIN</span><h1>설문 운영 대시보드</h1><p>공개 설문 링크와 응답 현황을 태블릿에서 관리합니다.</p></div><nav class="admin-top-links"><a href="{{url_for('export')}}">Excel 다운로드 ↗</a><span>·</span><a href="{{url_for('logout')}}">로그아웃</a></nav></header>
-{% with messages=get_flashed_messages() %}{% if messages %}<div class="alert">{% for m in messages %}{{m}}{% endfor %}</div>{% endif %}{% endwith %}
-<section class="public-link-panel"><span class="eyebrow">PUBLIC SURVEY URL</span><h2>누구나 접속할 수 있는 설문 주소</h2><div class="url-row"><input id="publicUrl" readonly value="{{public_url}}"><button type="button" onclick="navigator.clipboard.writeText(document.getElementById('publicUrl').value).then(()=>this.textContent='복사 완료')">주소 복사</button></div><p style="color:#94a1b7;font-size:13px;margin:12px 0 0">회원가입·로그인 없이 접속할 수 있습니다. 공개 배포 후 이 주소를 공유하세요.</p></section>
-<div class="admin-stats"><div class="admin-stat"><span>누적 응답</span><strong>{{total}}</strong></div><div class="admin-stat"><span>설문 공개 상태</span><strong style="font-size:22px">{% if active %}공개 중{% else %}마감{% endif %}</strong></div><div class="admin-stat"><span>최근 응답</span><strong style="font-size:17px">{{latest}}</strong></div></div>
-<section class="admin-section"><div class="admin-controls"><div><span class="eyebrow">SURVEY CONTROL</span><h2>설문 공개 관리</h2></div><form method="post"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><select name="active"><option value="1" {% if active %}selected{% endif %}>공개 / 응답 받기</option><option value="0" {% if not active %}selected{% endif %}>마감 / 응답 중지</option></select><button class="admin-action" type="submit">상태 저장</button></form></div></section>
-<section class="admin-section"><div class="admin-controls"><div><span class="eyebrow">RESPONSE TRACKING</span><h2>최근 제출 내역</h2></div><a class="admin-action" href="{{url_for('export')}}">전체 응답 Excel 받기 ↓</a></div><div style="overflow-x:auto"><table class="admin-table"><thead><tr><th>응답 번호</th><th>제출 시각</th><th>상태</th></tr></thead><tbody>{% for r in rows %}<tr><td>#{{r.id}}</td><td>{{r.submitted_at}}</td><td><span class="state-pill">제출 완료</span></td></tr>{% else %}<tr><td colspan="3">아직 제출된 응답이 없습니다.</td></tr>{% endfor %}</tbody></table></div></section><footer class="admin-foot">AI SURVEY STUDIO · PRIVATE ADMIN CONSOLE</footer></main></body></html>
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Survey Admin</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    background: #f4f6fa;
+    color: #182033;
+    font-family: Arial, "Noto Sans KR", sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+h1 {
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #737d91;
+    margin-bottom: 30px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000008;
+}
+
+.card small {
+    color: #788195;
+}
+
+.card strong {
+    display: block;
+    font-size: 25px;
+    margin-top: 10px;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+button, .btn {
+    border: 0;
+    border-radius: 7px;
+    padding: 11px 16px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.btn-primary {
+    background: #263b63;
+    color: white;
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-gray {
+    background: #e9edf4;
+    color: #263b63;
+}
+
+.notice {
+    background: #e8f1ff;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    background: white;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #edf0f5;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: #f8f9fc;
+}
+
+details {
+    margin-top: 8px;
+}
+
+summary {
+    color: #345a9b;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.answer-list {
+    margin-top: 12px;
+    padding: 15px;
+    background: #f7f8fb;
+    border-radius: 8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.answer-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e8ef;
+}
+
+.answer-item:last-child {
+    border-bottom: 0;
+}
+
+.answer-item b {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.flash {
+    padding: 12px;
+    background: #e8f5ed;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.delete-form {
+    display: inline;
+}
+
+@media(max-width: 650px) {
+    body {
+        padding: 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>AI Survey Admin</h1>
+<p class="subtitle">설문 응답 관리 시스템</p>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+    {% for message in messages %}
+    <div class="flash">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+{% endwith %}
+
+<div class="stats">
+
+    <div class="card">
+        <small>전체 응답 수</small>
+        <strong>{{ total }}</strong>
+    </div>
+
+    <div class="card">
+        <small>최근 제출 시간</small>
+        <strong style="font-size:16px">{{ latest }}</strong>
+    </div>
+
+    <div class="card">
+        <small>설문 상태</small>
+        <strong>
+            {{ "공개 중" if active else "마감" }}
+        </strong>
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h3>설문 공개 설정</h3>
+
+    <form method="POST">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <select name="active">
+            <option value="1"
+                {% if active == 1 %}selected{% endif %}>
+                공개
+            </option>
+
+            <option value="0"
+                {% if active == 0 %}selected{% endif %}>
+                마감
+            </option>
+        </select>
+
+        <button class="btn-primary" type="submit">
+            상태 변경
+        </button>
+
+    </form>
+
+    <div class="toolbar">
+
+        <a class="btn btn-primary"
+           href="{{ url_for('export') }}">
+            Excel 다운로드
+        </a>
+
+        <button class="btn btn-gray"
+                onclick="copySurveyUrl()">
+            설문 링크 복사
+        </button>
+
+        <a class="btn btn-gray"
+           href="{{ url_for('logout') }}">
+            로그아웃
+        </a>
+
+    </div>
+
+    <p id="copyMessage"></p>
+
+</div>
+
+<div class="notice">
+    응답 상세 내용을 확인하려면 각 응답의 '상세 보기'를 누르세요.
+    삭제하면 해당 응답과 기기별 중복 제출 기록이 함께 제거됩니다.
+</div>
+
+<h2>응답 데이터 ({{ total }}건)</h2>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+<tr>
+    <th>ID</th>
+    <th>제출 일시</th>
+    <th>이름</th>
+    <th>나이</th>
+    <th>상세 내용</th>
+    <th>삭제</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for row in rows %}
+
+<tr>
+
+    <td>{{ row.id }}</td>
+
+    <td>{{ row.submitted_at }}</td>
+
+    <td>{{ row.answers.get('name', '') }}</td>
+
+    <td>{{ row.answers.get('age', '') }}</td>
+
+    <td>
+
+        <details>
+            <summary>상세 보기</summary>
+
+            <div class="answer-list">
+
+                {% for key, value in row.answers.items() %}
+
+                <div class="answer-item">
+
+                    <b>{{ key }}</b>
+
+                    {% if value is iterable and value is not string %}
+                        {{ value | join(', ') }}
+                    {% else %}
+                        {{ value if value else '응답 없음' }}
+                    {% endif %}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </details>
+
+    </td>
+
+    <td>
+
+        <form class="delete-form"
+              method="POST"
+              action="{{ url_for('delete_response', response_id=row.id) }}"
+              onsubmit="return confirm('이 응답을 영구 삭제하시겠습니까? 삭제 후 해당 기기는 다시 설문에 참여할 수 있습니다.');">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button class="btn-danger" type="submit">
+                삭제
+            </button>
+
+        </form>
+
+    </td>
+
+</tr>
+
+{% else %}
+
+<tr>
+    <td colspan="6" style="text-align:center;padding:35px">
+        아직 제출된 응답이 없습니다.
+    </td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+</table>
+
+</div>
+
+</div>
+
+<script>
+function copySurveyUrl() {
+
+    const url = {{ public_url | tojson }};
+
+    navigator.clipboard.writeText(url)
+        .then(() => {
+            document.getElementById('copyMessage').textContent =
+                '설문 링크를 복사했습니다.';
+        })
+        .catch(() => {
+            document.getElementById('copyMessage').textContent =
+                '링크 복사에 실패했습니다.';
+        });
+}
+</script>
+
+</body>
+</html>
