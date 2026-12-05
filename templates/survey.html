@@ -67,7 +67,7 @@
       <div class="hero-facts">
         <span><b>05–07</b> MIN</span>
         <i></i>
-        <span><b>10</b> QUESTIONS</span>
+        <span><b>09</b> QUESTIONS</span>
         <i></i>
         <span><b>100%</b> YOUR VOICE</span>
       </div>
@@ -101,7 +101,7 @@
   <div class="hero-bottom">
     <span>SCROLL TO EXPLORE</span>
     <span class="scroll-line"></span>
-    <span>01 — 10</span>
+    <span>01 — 09</span>
   </div>
 
 </section>
@@ -119,7 +119,7 @@
 
     <div class="rail-count">
       <strong id="progressText">00</strong>
-      <span>/ 08</span>
+      <span>/ 11</span>
     </div>
 
     <p>
@@ -181,6 +181,8 @@
   </div>
 </div>
 
+<!-- Q1 -->
+
 <section class="question" data-step="1">
 
 <div class="q-meta">
@@ -210,6 +212,8 @@
 
 </section>
 
+<!-- Q2 -->
+
 <section class="question" data-step="2">
 
 <div class="q-meta">
@@ -234,6 +238,8 @@
 {% endfor %}
 </div>
 
+<!-- 사용 경험이 있는 경우 -->
+
 <div id="usageDetails" class="conditional-panel" hidden>
 
 <div class="conditional-head">
@@ -242,16 +248,18 @@
 </div>
 
 <div class="sub-question">
-  <h4><span>2—1</span> 사용 빈도는 어느 정도인가요?</h4>
 
-  <div class="choice-grid frequency">
-  {% for v in ["거의 매일","주 3~4회","주 1~2회","월 1~3회","필요할 때만 사용"] %}
-  <label class="mini-choice">
-    <input type="radio" name="q2_frequency" value="{{v}}">
-    <span>{{v}}</span>
-  </label>
-  {% endfor %}
-  </div>
+<h4><span>2—1</span> 사용 빈도는 어느 정도인가요?</h4>
+
+<div class="choice-grid frequency">
+{% for v in ["거의 매일","주 3~4회","주 1~2회","월 1~3회","필요할 때만 사용"] %}
+<label class="mini-choice">
+  <input type="radio" name="q2_frequency" value="{{v}}">
+  <span>{{v}}</span>
+</label>
+{% endfor %}
+</div>
+
 </div>
 
 <div class="sub-question">
@@ -263,7 +271,20 @@
 </h4>
 
 <div class="purpose-grid">
-{% for v in ["정보 검색 및 자료 조사","문서 작성 및 요약","업무 효율화","코딩 및 프로그램 제작","학습 및 자기계발","이미지 및 콘텐츠 제작","번역 및 외국어","기타"] %}
+{% for v in [
+"정보 검색 및 자료 조사",
+"문서 작성 및 요약",
+"업무 효율화",
+"코딩 및 프로그램 제작",
+"학습 및 자기계발",
+"이미지 및 콘텐츠 제작",
+"번역 및 외국어",
+"취업 및 이직 준비",
+"이력서 및 자기소개서 작성",
+"직무 관련 실무 능력 향상",
+"개인 프로젝트 및 포트폴리오 제작",
+"기타"
+] %}
 <label class="purpose-option">
   <input type="checkbox" name="q3_purpose" value="{{v}}">
   <span class="check-square">✓</span>
@@ -277,7 +298,46 @@
 </div>
 </div>
 
+<!-- 사용 경험이 없는 경우 -->
+
+<div id="nonUsageDetails" class="conditional-panel" hidden>
+
+<div class="conditional-head">
+  <span class="conditional-tag">ADDITIONAL QUESTION</span>
+  <b>AI를 사용하지 않는 이유를 알려주세요.</b>
+</div>
+
+<div class="sub-question">
+
+<h4>AI를 사용하지 않는 주된 이유는 무엇인가요?</h4>
+
+<div class="choice-stack">
+{% for v in [
+"어떻게 사용해야 할지 모르겠다",
+"필요성을 느끼지 못한다",
+"답변의 정확성을 신뢰하기 어렵다",
+"유료 서비스 비용이 부담스럽다",
+"개인정보 및 보안이 걱정된다",
+"사용할 기회가 없었다",
+"기타"
+] %}
+<label class="choice-row">
+  <input type="radio" name="q2_reason" value="{{v}}">
+  <span class="custom-radio"></span>
+  <span>{{v}}</span>
+  <b>↗</b>
+</label>
+{% endfor %}
+</div>
+
+<input class="line-input" name="q2_reason_other" placeholder="기타 이유가 있다면 입력해 주세요.">
+
+</div>
+</div>
+
 </section>
+
+<!-- Q3 -->
 
 <section class="question" data-step="3">
 
@@ -307,6 +367,7 @@
 </div>
 
 </section>
+
 </div>
 
 <!-- GROUP 02 -->
@@ -321,6 +382,8 @@
   </div>
 </div>
 
+<!-- Q4 -->
+
 <section class="question" data-step="4">
 
 <div class="q-meta">
@@ -329,12 +392,23 @@
 </div>
 
 <h3>
-  현재 본인이 속한 직장 또는 관심 있는 업계에서<br class="desktop-only">
-  생성형 AI를 얼마나 활용한다고 생각하시나요?
+  현재 본인의 학업이나 직장생활에서<br class="desktop-only">
+  AI는 어느 정도 활용되고 있나요?
 </h3>
 
+<p class="q-caption">
+  현재 본인의 경험과 가장 가까운 답변을 선택해 주세요.
+</p>
+
 <div class="choice-stack">
-{% for v in ["매우 적극적으로 활용한다","어느 정도 활용한다","일부 업무에서만 활용한다","거의 활용하지 않는다","전혀 활용하지 않는다","잘 모르겠다"] %}
+{% for v in [
+"업무 또는 학업 전반에서 적극적으로 활용한다",
+"일부 업무나 학습에 활용한다",
+"개인적인 용도로만 활용한다",
+"주변에서 활용하는 사례만 접했다",
+"거의 활용되지 않는다",
+"잘 모르겠다"
+] %}
 <label class="choice-row">
   <input type="radio" name="q5_workplace" value="{{v}}" required>
   <span class="custom-radio"></span>
@@ -346,6 +420,8 @@
 
 </section>
 
+<!-- Q5 -->
+
 <section class="question" data-step="5">
 
 <div class="q-meta">
@@ -354,43 +430,42 @@
 </div>
 
 <h3>
-  AI와 관련된 긍정적 또는 부정적인 뉴스를<br class="desktop-only">
-  접한 기억이 있으신가요?
+  AI의 발전으로 인해 가장 기대되거나<br class="desktop-only">
+  걱정되는 부분은 무엇인가요?
 </h3>
 
-<div class="choice-stack">
-{% for v in ["긍정적인 뉴스와 부정적인 뉴스를 모두 접했다","긍정적인 뉴스만 접했다","부정적인 뉴스만 접했다","관련 뉴스를 접한 기억이 없다"] %}
-<label class="choice-row">
-  <input type="radio" name="q6_news" value="{{v}}" required>
-  <span class="custom-radio"></span>
-  <span>{{v}}</span>
-  <b>↗</b>
+<p class="q-caption">
+  AI의 발전에 대해 느끼는 생각을 선택해 주세요. (복수 선택 가능)
+</p>
+
+<div class="purpose-grid">
+{% for v in [
+"반복적인 업무가 줄어들고 업무 효율이 높아질 것 같다",
+"새로운 직업과 산업이 생길 것 같다",
+"취업 및 직무 경쟁력이 높아질 것 같다",
+"기존 일자리가 줄어들 것 같다",
+"AI 활용 능력에 따라 개인 간 격차가 커질 것 같다",
+"AI가 만든 정보의 정확성을 판단하기 어려울 것 같다",
+"개인정보 및 보안 문제가 걱정된다",
+"특별히 기대되거나 걱정되는 부분이 없다",
+"기타"
+] %}
+<label class="purpose-option">
+  <input type="checkbox" name="q6_news" value="{{v}}">
+  <span class="check-square">✓</span>
+  {{v}}
 </label>
 {% endfor %}
 </div>
 
-<div class="open-response-grid">
-
-<label>
-  <span class="response-label">
-    <i class="response-dot positive"></i>
-    POSITIVE STORY
-  </span>
-  <b>기억에 남는 긍정적인 사례</b>
-  <textarea name="q6_positive" rows="3" placeholder="AI가 긍정적인 변화를 만든 사례가 있다면 적어주세요."></textarea>
+<label class="open-field">
+  <span>YOUR OPINION / OPTIONAL</span>
+  <textarea name="q6_opinion" rows="3" placeholder="특별히 기대되거나 걱정되는 부분이 있다면 자유롭게 작성해 주세요."></textarea>
 </label>
 
-<label>
-  <span class="response-label">
-    <i class="response-dot negative"></i>
-    NEGATIVE STORY
-  </span>
-  <b>기억에 남는 부정적인 사례</b>
-  <textarea name="q6_negative" rows="3" placeholder="우려되거나 부정적이라고 느낀 사례를 적어주세요."></textarea>
-</label>
-
-</div>
 </section>
+
+<!-- Q6 -->
 
 <section class="question" data-step="6">
 
@@ -400,12 +475,19 @@
 </div>
 
 <h3>
-  AI의 발전이 향후 일자리와 직무에<br class="desktop-only">
+  AI의 발전이 본인의 취업 또는 현재 직무에<br class="desktop-only">
   어떤 영향을 줄 것이라고 생각하시나요?
 </h3>
 
 <div class="choice-stack">
-{% for v in ["기존 일자리가 상당 부분 감소할 것이다","일부 직무가 대체되지만 새로운 직무도 생길 것이다","기존 업무의 효율성이 높아질 것이다","새로운 산업과 일자리가 더 많이 만들어질 것이다","큰 영향은 없을 것이다","잘 모르겠다"] %}
+{% for v in [
+"취업 기회가 줄어들 것 같다",
+"기존 직무의 일부 업무가 AI로 대체될 것 같다",
+"AI 활용 능력이 취업 및 직무 경쟁력을 높여줄 것 같다",
+"새로운 직무와 취업 기회가 생길 것 같다",
+"큰 변화가 없을 것 같다",
+"아직 판단하기 어렵다"
+] %}
 <label class="choice-row">
   <input type="radio" name="q7_impact" value="{{v}}" required>
   <span class="custom-radio"></span>
@@ -422,6 +504,8 @@
 
 </section>
 
+<!-- Q7 -->
+
 <section class="question" data-step="7">
 
 <div class="q-meta">
@@ -430,12 +514,23 @@
 </div>
 
 <h3>
-  앞으로 취업 및 직장생활에서 AI 활용 능력이<br class="desktop-only">
-  얼마나 중요해질까요?
+  앞으로 취업이나 직장생활에서 AI를 활용해<br class="desktop-only">
+  실제 업무 결과물을 만들어 내는 능력이<br class="desktop-only">
+  얼마나 중요해질 것이라고 생각하시나요?
 </h3>
 
+<p class="q-caption">
+  단순히 AI를 사용하는 것을 넘어 실질적인 결과물을 만들어 내는 능력을 기준으로 답변해 주세요.
+</p>
+
 <div class="choice-grid importance">
-{% for v in ["매우 중요해질 것이다","어느 정도 중요해질 것이다","현재와 비슷할 것이다","별로 중요하지 않을 것이다","전혀 중요하지 않을 것이다"] %}
+{% for v in [
+"매우 중요해질 것이다",
+"어느 정도 중요해질 것이다",
+"현재와 비슷할 것이다",
+"별로 중요하지 않을 것이다",
+"전혀 중요하지 않을 것이다"
+] %}
 <label class="importance-card">
   <input type="radio" name="q8_importance" value="{{v}}" required>
   <span class="importance-no">0{{loop.index}}</span>
@@ -446,6 +541,7 @@
 </div>
 
 </section>
+
 </div>
 
 <!-- GROUP 03 -->
@@ -460,6 +556,8 @@
   </div>
 </div>
 
+<!-- Q8 -->
+
 <section class="question featured-question" data-step="8">
 
 <div class="feature-top">
@@ -468,17 +566,23 @@
 </div>
 
 <h3>
-  막막한 취업 준비 과정을 AI로 단축하고,<br class="desktop-only">
-  나만의 결과물까지 남길 수 있는 간단한 활동이 있다면<br class="desktop-only">
+  AI를 활용해 취업이나 직무에 도움이 되는<br class="desktop-only">
+  실제 결과물을 제작할 수 있는 프로젝트가 있다면<br class="desktop-only">
   참여할 의향이 있으신가요?
 </h3>
 
 <p class="q-caption">
-  완성도가 높지 않더라도, 나만의 포트폴리오 초안이나 직무 역량 정리본을 손에 쥐게 된다고 생각해 주세요.
+  실제 업무에 활용할 수 있는 결과물이나 취업에 도움이 되는 포트폴리오를 제작하는 프로젝트를 생각해 주세요.
 </p>
 
 <div class="intent-list">
-{% for v in ["적극적으로 참여하고 싶다","기회가 있다면 참여하고 싶다","구체적인 내용에 따라 결정하겠다","별로 관심이 없다","참여할 의향이 없다"] %}
+{% for v in [
+"적극적으로 참여하고 싶다",
+"기회가 있다면 참여하고 싶다",
+"구체적인 내용에 따라 결정하겠다",
+"별로 관심이 없다",
+"참여할 의향이 없다"
+] %}
 <label class="intent-option">
   <input type="radio" name="q9_intent" value="{{v}}" required>
   <span class="intent-bullet"></span>
@@ -493,12 +597,72 @@
   <textarea name="q9_reason" rows="3" placeholder="참여하고 싶은 이유 또는 참여하기 어려운 이유를 알려주세요."></textarea>
 </label>
 
-<label class="open-field">
-  <span>WHAT / 경험하고 싶은 분야</span>
-  <textarea name="q9_field" rows="3" placeholder="예: 사무자동화, 데이터 분석, 웹 개발, 제조업 업무 개선 등"></textarea>
+<!-- 희망 결과물 -->
+
+<div class="sub-question">
+
+<h4>
+  <span>08—1</span>
+  어떤 결과물을 만들어 보고 싶으신가요?
+  <small>복수 선택 가능</small>
+</h4>
+
+<div class="purpose-grid">
+{% for v in [
+"AI를 활용한 업무 자동화 시스템",
+"데이터 분석 및 시각화 결과물",
+"웹사이트 및 프로그램 제작",
+"업무 프로세스 개선 프로젝트",
+"AI 기반 콘텐츠 제작",
+"취업용 포트폴리오",
+"실제 기업의 문제 해결 프로젝트",
+"기타"
+] %}
+<label class="purpose-option">
+  <input type="checkbox" name="q9_output" value="{{v}}">
+  <span class="check-square">✓</span>
+  {{v}}
 </label>
+{% endfor %}
+</div>
+
+<input class="line-input" name="q9_output_other" placeholder="기타 희망 결과물이 있다면 입력해 주세요.">
+
+</div>
+
+<!-- 참여 조건 -->
+
+<div class="sub-question">
+
+<h4>
+  <span>08—2</span>
+  프로젝트 참여를 결정할 때 가장 중요한 조건은 무엇인가요?
+</h4>
+
+<div class="choice-stack">
+{% for v in [
+"실제 취업에 도움이 되는 결과물",
+"실무 경험과 역량 향상",
+"전문 강사의 지도",
+"무료 또는 합리적인 참가 비용",
+"유연한 참여 시간",
+"수료증 및 프로젝트 이력",
+"기타"
+] %}
+<label class="choice-row">
+  <input type="radio" name="q9_condition" value="{{v}}">
+  <span class="custom-radio"></span>
+  <span>{{v}}</span>
+  <b>↗</b>
+</label>
+{% endfor %}
+</div>
+
+</div>
 
 </section>
+
+<!-- Q9 -->
 
 <section class="question" data-step="9">
 
@@ -508,20 +672,42 @@
 </div>
 
 <h3>
-  AI 활용 교육이나 실무 프로젝트에<br class="desktop-only">
-  기대하는 점이 있나요?
+  AI 활용 교육이나 실무 프로젝트에서<br class="desktop-only">
+  가장 배우고 싶은 것은 무엇인가요?
 </h3>
 
 <p class="q-caption">
-  배우고 싶은 것, 걱정되는 점, 원하는 진행 방식 등 무엇이든 좋습니다.
+  관심 있는 교육이나 실무 역량을 선택해 주세요. (복수 선택 가능)
 </p>
+
+<div class="purpose-grid">
+{% for v in [
+"ChatGPT, Gemini 등 AI 도구의 실전 활용법",
+"AI를 활용한 업무 자동화",
+"데이터 분석 및 업무 효율화",
+"코딩 없이 서비스 및 시스템 만들기",
+"AI를 활용한 콘텐츠 제작",
+"취업 포트폴리오 제작",
+"실제 기업의 업무 문제를 해결하는 프로젝트",
+"AI를 활용한 기획 및 문제 해결",
+"기타"
+] %}
+<label class="purpose-option">
+  <input type="checkbox" name="q10_learning" value="{{v}}">
+  <span class="check-square">✓</span>
+  {{v}}
+</label>
+{% endfor %}
+</div>
 
 <label class="open-field">
   <span>ANYTHING ELSE / 자유 의견</span>
-  <textarea name="q10_opinion" rows="5" placeholder="당신의 생각을 자유롭게 남겨주세요."></textarea>
+  <textarea name="q10_opinion" rows="5" placeholder="배우고 싶은 것, 걱정되는 점, 원하는 진행 방식 등 무엇이든 좋습니다."></textarea>
 </label>
 
 </section>
+
+</div>
 
 <!-- RESPONDENT INFORMATION -->
 
@@ -532,14 +718,101 @@
   <span class="q-required">REQUIRED</span>
 </div>
 
-<h3>마지막으로, 응답자 정보를 입력해 주세요.</h3>
+<h3>마지막으로, 응답자 정보를 알려주세요.</h3>
 
 <p class="q-caption">
-  설문 응답 관리 및 안내를 위해 필요한 정보입니다.
+  응답자 특성에 따른 AI 활용 및 교육 수요 분석을 위한 정보입니다.
 </p>
 
+<!-- 연령대 -->
+
+<div class="sub-question">
+
+<h4>현재 연령대는 어떻게 되시나요?</h4>
+
+<div class="choice-stack">
+{% for v in [
+"20세 미만",
+"20~24세",
+"25~29세",
+"30~34세",
+"35~39세",
+"40세 이상"
+] %}
+<label class="choice-row">
+  <input type="radio" name="age" value="{{v}}" required>
+  <span class="custom-radio"></span>
+  <span>{{v}}</span>
+  <b>↗</b>
+</label>
+{% endfor %}
+</div>
+
+</div>
+
+<!-- 현재 상황 -->
+
+<div class="sub-question">
+
+<h4>현재 본인의 상황은 무엇인가요?</h4>
+
+<div class="choice-stack">
+{% for v in [
+"대학생 및 대학원생",
+"취업준비생",
+"직장인",
+"이직준비생",
+"프리랜서 및 개인사업자",
+"기타"
+] %}
+<label class="choice-row">
+  <input type="radio" name="respondent_status" value="{{v}}" required>
+  <span class="custom-radio"></span>
+  <span>{{v}}</span>
+  <b>↗</b>
+</label>
+{% endfor %}
+</div>
+
+</div>
+
+<!-- 관심 직무 -->
+
+<div class="sub-question">
+
+<h4>
+  현재 관심 있는 직무 또는 분야는 무엇인가요?
+  <small>복수 선택 가능</small>
+</h4>
+
+<div class="purpose-grid">
+{% for v in [
+"사무·행정·경영지원",
+"마케팅·홍보·콘텐츠",
+"디자인·영상",
+"IT·개발·데이터",
+"영업·영업관리",
+"기획·전략·PM",
+"생산·제조·기술",
+"교육·연구",
+"기타"
+] %}
+<label class="purpose-option">
+  <input type="checkbox" name="interest_field" value="{{v}}">
+  <span class="check-square">✓</span>
+  {{v}}
+</label>
+{% endfor %}
+</div>
+
+<input class="line-input" name="interest_field_other" placeholder="기타 관심 분야가 있다면 입력해 주세요.">
+
+</div>
+
+<!-- 이름 -->
+
 <div class="form-group">
-  <label for="name">이름 *</label>
+  <label for="name">이름 (선택)</label>
   <input
     type="text"
     id="name"
@@ -547,25 +820,13 @@
     placeholder="이름을 입력해 주세요."
     maxlength="30"
     autocomplete="name"
-    required
   >
 </div>
 
-<div class="form-group">
-  <label for="age">나이 *</label>
-  <input
-    type="number"
-    id="age"
-    name="age"
-    placeholder="만 나이를 입력해 주세요."
-    min="1"
-    max="120"
-    required
-  >
-</div>
+<!-- 연락처 -->
 
 <div class="form-group">
-  <label for="phone">연락처 *</label>
+  <label for="phone">연락처 (선택)</label>
   <input
     type="tel"
     id="phone"
@@ -574,20 +835,22 @@
     maxlength="20"
     autocomplete="tel"
     inputmode="tel"
-    required
   >
+  <small>교육 및 프로젝트 관련 안내를 희망하는 경우에만 입력해 주세요.</small>
 </div>
+
+<!-- 개인정보 동의 -->
 
 <div class="privacy-agreement">
 
 <h3>개인정보 수집·이용 동의</h3>
 
 <p>
-  수집 항목: 이름, 나이, 연락처<br>
-  수집 목적: 설문 응답 관리 및 후속 안내<br>
-  보유 및 이용 기간: [시범사업 종료 후 1년 이내]<br>
+  수집 항목: 이름, 연락처 (선택 입력 항목)<br>
+  수집 목적: 설문 응답 관리 및 요청한 후속 안내<br>
+  보유 및 이용 기간: 실제 운영 정책에 명시된 기간<br>
   동의 거부 권리: 개인정보 수집·이용에 동의하지 않을 권리가 있습니다.
-  다만 필수 항목에 동의하지 않으면 설문 참여가 제한될 수 있습니다.
+  다만 개인정보를 입력하고 관련 서비스를 요청하는 경우 해당 정보의 처리가 제한될 수 있습니다.
 </p>
 
 <label>
@@ -595,16 +858,39 @@
     type="checkbox"
     name="privacy_consent"
     value="yes"
-    required
+    id="privacyConsent"
   >
-  개인정보 수집 및 이용에 동의합니다. (필수)
+  개인정보 수집 및 이용에 동의합니다.
+</label>
+
+</div>
+
+<!-- 후속 안내 동의 -->
+
+<div class="privacy-agreement">
+
+<h3>교육 및 프로젝트 관련 안내 수신 동의</h3>
+
+<p>
+  수집 항목: 연락처<br>
+  이용 목적: AI 교육, 실무 프로젝트 및 관련 프로그램 안내<br>
+  보유 및 이용 기간: 동의 철회 또는 안내 목적 달성 시까지 (실제 운영 정책에 맞게 확정)<br>
+  동의 거부 권리: 동의하지 않아도 설문에 참여할 수 있습니다.
+</p>
+
+<label>
+  <input
+    type="checkbox"
+    name="marketing_consent"
+    value="yes"
+    id="marketingConsent"
+  >
+  교육 및 프로젝트 관련 안내 수신에 동의합니다. (선택)
 </label>
 
 </div>
 
 </section>
-
-</div>
 
 <!-- SUBMIT -->
 
@@ -625,7 +911,7 @@
   응답 제출하기 <span>↗</span>
 </button>
 
-<small>SUBMITTING MEANS YOU AGREE TO PARTICIPATE IN THIS SURVEY.</small>
+<small>THANK YOU FOR PARTICIPATING IN THIS SURVEY.</small>
 
 </div>
 
@@ -643,17 +929,34 @@
 <script>
 
 const form = document.getElementById('surveyForm');
+
 const details = document.getElementById('usageDetails');
+const nonUsageDetails = document.getElementById('nonUsageDetails');
 
-function toggleUsage() {
+const progressBar = document.getElementById('progressBar');
+const progressText = document.getElementById('progressText');
 
-  const selected = document.querySelector('input[name="q2_use"]:checked');
+const requiredNames = [
+  'q1',
+  'q2_use',
+  'q4_trust',
+  'q5_workplace',
+  'q7_impact',
+  'q8_importance',
+  'q9_intent',
+  'age',
+  'respondent_status'
+];
 
-  const show = !!selected && selected.value !== "사용해 본 적이 없다";
+const totalRequired = 9;
 
-  details.hidden = !show;
+// 조건부 질문 활성화
 
-  details.querySelectorAll('input,textarea').forEach(x => {
+function togglePanel(panel, show) {
+
+  panel.hidden = !show;
+
+  panel.querySelectorAll('input, textarea').forEach(x => {
 
     x.disabled = !show;
 
@@ -669,94 +972,292 @@ function toggleUsage() {
 
 }
 
+function toggleUsage() {
+
+  const selected = document.querySelector(
+    'input[name="q2_use"]:checked'
+  );
+
+  const value = selected ? selected.value : '';
+
+  togglePanel(
+    details,
+    value === '현재 사용하고 있다' ||
+    value === '사용한 적은 있지만 현재는 사용하지 않는다'
+  );
+
+  togglePanel(
+    nonUsageDetails,
+    value === '사용해 본 적이 없다'
+  );
+
+}
+
 document.querySelectorAll('input[name="q2_use"]').forEach(x => {
   x.addEventListener('change', toggleUsage);
 });
 
 toggleUsage();
 
-const requiredNames = [
-  'q1',
-  'q2_use',
-  'q4_trust',
-  'q5_workplace',
-  'q6_news',
-  'q7_impact',
-  'q8_importance',
-  'q9_intent'
-];
+// 진행률 계산
 
 function updateProgress() {
 
-  const done = requiredNames.filter(name => {
-    return form.querySelector(`[name="${name}"]:checked`);
-  }).length;
+  let done = 0;
 
-  document.getElementById('progressText').textContent =
-    String(done).padStart(2, '0');
+  requiredNames.forEach(name => {
 
-  document.getElementById('progressBar').style.height =
-    (done / requiredNames.length * 100) + '%';
+    if (form.querySelector(`[name="${name}"]:checked`)) {
+      done++;
+    }
+
+  });
+
+  progressText.textContent = String(done).padStart(2, '0');
+
+  progressBar.style.height =
+    (done / totalRequired * 100) + '%';
 
   document.querySelectorAll('.rail-step').forEach((el, i) => {
-    el.classList.toggle('active', done >= i * 3 + 1);
+
+    const thresholds = [1, 4, 7];
+
+    el.classList.toggle(
+      'active',
+      done >= thresholds[i]
+    );
+
   });
 
 }
 
 form.addEventListener('change', updateProgress);
+
 updateProgress();
 
-form.addEventListener('submit', function(e) {
+// 필수 복수 선택 검사
 
-  const missing = requiredNames.find(name => {
-    return !form.querySelector(`[name="${name}"]:checked`);
-  });
+function hasChecked(name) {
 
-  if (missing) {
-    e.preventDefault();
+  return !!form.querySelector(
+    `input[name="${name}"]:checked`
+  );
 
-    const target = form.querySelector(`[name="${missing}"]`);
+}
 
-    target.scrollIntoView({
+// 오류 위치 이동
+
+function showError(element, message) {
+
+  alert(message);
+
+  if (element) {
+
+    element.scrollIntoView({
       behavior: 'smooth',
       block: 'center'
     });
 
-    return;
+    if (element.focus) {
+      element.focus({preventScroll: true});
+    }
+
   }
+
+}
+
+// 제출 검사
+
+form.addEventListener('submit', function(e) {
+
+  // 기본 필수 문항 검사
+
+  const missing = requiredNames.find(name => {
+    return !hasChecked(name);
+  });
+
+  if (missing) {
+
+    e.preventDefault();
+
+    const target = form.querySelector(
+      `[name="${missing}"]`
+    );
+
+    showError(target, '필수 질문에 답변해 주세요.');
+
+    return;
+
+  }
+
+  // Q2 사용 경험에 따른 조건부 검사
+
+  const usage = form.querySelector(
+    'input[name="q2_use"]:checked'
+  ).value;
+
+  if (
+    usage === '사용해 본 적이 없다' &&
+    !hasChecked('q2_reason')
+  ) {
+
+    e.preventDefault();
+
+    showError(
+      nonUsageDetails,
+      'AI를 사용하지 않는 이유를 선택해 주세요.'
+    );
+
+    return;
+
+  }
+
+  if (
+    usage !== '사용해 본 적이 없다' &&
+    !hasChecked('q3_purpose')
+  ) {
+
+    e.preventDefault();
+
+    showError(
+      details,
+      'AI를 사용하는 목적을 하나 이상 선택해 주세요.'
+    );
+
+    return;
+
+  }
+
+  // Q5 복수 선택 검사
+
+  if (!hasChecked('q6_news')) {
+
+    e.preventDefault();
+
+    showError(
+      form.querySelector('[name="q6_news"]'),
+      'AI의 발전에 대한 생각을 하나 이상 선택해 주세요.'
+    );
+
+    return;
+
+  }
+
+  // 개인정보 동의 검사
+  // 이름 또는 연락처를 입력한 경우에만 동의 필요
 
   const name = form.querySelector('[name="name"]');
-  const age = form.querySelector('[name="age"]');
   const phone = form.querySelector('[name="phone"]');
-  const consent = form.querySelector('[name="privacy_consent"]');
 
-  if (!name.value.trim()) {
+  const privacyConsent = document.getElementById(
+    'privacyConsent'
+  );
+
+  const marketingConsent = document.getElementById(
+    'marketingConsent'
+  );
+
+  if (
+    (name.value.trim() || phone.value.trim()) &&
+    !privacyConsent.checked
+  ) {
+
     e.preventDefault();
-    name.focus();
-    name.scrollIntoView({behavior:'smooth', block:'center'});
+
+    showError(
+      privacyConsent,
+      '개인정보를 입력한 경우 개인정보 수집 및 이용에 동의해 주세요.'
+    );
+
     return;
+
   }
 
-  if (!age.value || Number(age.value) < 1 || Number(age.value) > 120) {
+  // 후속 안내 동의 시 연락처 필수
+
+  if (marketingConsent.checked && !phone.value.trim()) {
+
     e.preventDefault();
-    age.focus();
-    age.scrollIntoView({behavior:'smooth', block:'center'});
+
+    showError(
+      phone,
+      '안내 수신에 동의하셨습니다. 연락처를 입력해 주세요.'
+    );
+
     return;
+
   }
 
-  if (!phone.value.trim()) {
+  // 후속 안내 연락처 입력 시 개인정보 동의 확인
+
+  if (
+    phone.value.trim() &&
+    !privacyConsent.checked
+  ) {
+
     e.preventDefault();
-    phone.focus();
-    phone.scrollIntoView({behavior:'smooth', block:'center'});
+
+    showError(
+      privacyConsent,
+      '연락처를 입력한 경우 개인정보 수집 및 이용에 동의해 주세요.'
+    );
+
     return;
+
   }
 
-  if (!consent.checked) {
-    e.preventDefault();
-    consent.scrollIntoView({behavior:'smooth', block:'center'});
-    return;
+  // 연락처 형식 검사 (입력한 경우)
+
+  if (phone.value.trim()) {
+
+    const phonePattern = /^[0-9+\-\s()]{8,20}$/;
+
+    if (!phonePattern.test(phone.value.trim())) {
+
+      e.preventDefault();
+
+      showError(
+        phone,
+        '연락처 형식을 확인해 주세요.'
+      );
+
+      return;
+
+    }
+
   }
+
+});
+
+// 연락처 자동 하이픈
+
+const phoneInput = form.querySelector('[name="phone"]');
+
+phoneInput.addEventListener('input', function() {
+
+  let value = this.value.replace(/[^0-9]/g, '');
+
+  if (value.length > 11) {
+    value = value.slice(0, 11);
+  }
+
+  if (value.length >= 8) {
+
+    value = value.replace(
+      /(\d{3})(\d{4})(\d{1,4})/,
+      '$1-$2-$3'
+    );
+
+  } else if (value.length >= 4) {
+
+    value = value.replace(
+      /(\d{3})(\d{1,4})/,
+      '$1-$2'
+    );
+
+  }
+
+  this.value = value;
 
 });
 
