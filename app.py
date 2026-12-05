@@ -105,20 +105,38 @@ QUESTIONS = [
 # =========================================================
 
 
+
+class DBConnection:
+
+    def __init__(self, con):
+        self.con = con
+        self.cur = con.cursor(cursor_factory=DictCursor)
+
+    def execute(self, sql, params=None):
+        self.cur.execute(sql, params or ())
+        return self.cur
+
+    def close(self):
+        self.cur.close()
+
+
 @contextmanager
 def connect():
 
-    con = psycopg2.connect(
+    raw = psycopg2.connect(
         DATABASE_URL,
         connect_timeout=10
     )
 
+    db = DBConnection(raw)
+
     try:
-        with con:
-            with con.cursor(cursor_factory=DictCursor) as cur:
-                yield cur
+        with raw:
+            yield db
     finally:
-        con.close()
+        db.close()
+        raw.close()
+
 
 
 # =========================================================
