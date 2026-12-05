@@ -104,18 +104,19 @@ QUESTIONS = [
 # PostgreSQL 연결
 # =========================================================
 
+
 @contextmanager
 def connect():
 
     con = psycopg2.connect(
         DATABASE_URL,
-        connect_timeout=10,
-        cursor_factory=DictCursor
+        connect_timeout=10
     )
 
     try:
         with con:
-            yield con
+            with con.cursor(cursor_factory=DictCursor) as cur:
+                yield cur
     finally:
         con.close()
 
