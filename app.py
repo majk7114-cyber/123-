@@ -760,6 +760,7 @@ def logout():
 # 관리자 대시보드
 # =========================================================
 
+
 @app.route("/admin", methods=["GET", "POST"])
 @admin_only
 def dashboard():
@@ -771,7 +772,6 @@ def dashboard():
         )
 
         with connect() as con:
-
             con.execute(
                 """
                 UPDATE survey_settings
@@ -811,24 +811,69 @@ def dashboard():
 
         rows = con.execute(
             """
-            SELECT id, submitted_at
+            SELECT id, submitted_at, answers
             FROM public_responses
             ORDER BY id DESC
-            LIMIT 100
             """
         ).fetchall()
+
+    response_list = []
+
+    for row in rows:
+
+        answers = json.loads(row["answers"])
+
+        response_list.append({
+            "id": row["id"],
+            "submitted_at": row["submitted_at"],
+            "answers": answers
+        })
 
     return render_template(
         "admin.html",
         total=total,
         latest=latest[0] if latest else "—",
         active=active,
-        rows=rows,
+        rows=response_list,
         public_url=(
             request.url_root.rstrip("/")
             + url_for("take_survey")
         )
     )
+
+
+# =========================================================
+# 응답 개별 삭제
+# =========================================================
+
+@app.post("/admin/delete/<int:response_id>")
+@admin_only
+def delete_response(response_id):
+
+    with connect() as con:
+
+        result = con.execute(
+            """
+            DELETE FROM public_responses
+            WHERE id=%s
+            RETURNING id
+            """,
+            (response_id,)
+        ).fetchone()
+
+    if result:
+
+        flash(
+            "응답 데이터가 삭제되었습니다. "
+            "해당 기기는 설문에 다시 참여할 수 있습니다."
+        )
+
+    else:
+
+        flash("삭제할 응답 데이터를 찾을 수 없습니다.")
+
+    return redirect(url_for("dashboard"))
+
 
 
 # =========================================================
