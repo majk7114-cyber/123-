@@ -46,7 +46,9 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "")
 
 if not app.secret_key:
-    raise RuntimeError("FLASK_SECRET_KEY 환경변수가 설정되지 않았습니다.")
+    raise RuntimeError(
+        "FLASK_SECRET_KEY 환경변수가 설정되지 않았습니다."
+    )
 
 app.wsgi_app = ProxyFix(
     app.wsgi_app,
@@ -67,37 +69,33 @@ app.config.update(
 
 # =========================================================
 # 설문 항목 및 Excel 출력
-# 내부 저장 키는 기존 데이터 호환을 위해 유지
 # =========================================================
 
 QUESTIONS = [
     ("name", "응답자 이름"),
-    ("age", "나이"),
+    ("age", "연령대"),
     ("phone", "연락처"),
     ("privacy_consent", "개인정보 수집·이용 동의"),
+    ("education_consent", "교육 및 프로젝트 안내 수신 동의"),
 
-    ("q1", "Q1. AI에 대한 인식"),
-    ("q2_use", "Q2. AI 사용 여부"),
-    ("q2_frequency", "Q2-1. AI 사용 빈도"),
-    ("q3_purpose", "Q2-2. AI 사용 목적"),
-    ("q3_other", "Q2-2. 기타 사용 목적"),
+    ("q1_perception", "Q1. AI에 대한 인식"),
+    ("q1_perception_other", "Q1. 기타 의견"),
 
-    ("q4_trust", "Q3. AI 답변 신뢰도"),
-    ("q5_workplace", "Q4. 직장 및 업계의 AI 활용"),
-    ("q6_news", "Q5. AI 관련 뉴스 경험"),
-    ("q6_positive", "Q5. 긍정적인 사례"),
-    ("q6_negative", "Q5. 부정적인 사례"),
+    ("q2_frequency", "Q2. AI 사용 빈도"),
+    ("q2_purpose", "Q2. AI 활용 목적"),
+    ("q2_purpose_other", "Q2. 기타 활용 목적"),
 
-    ("q7_impact", "Q6. AI의 일자리 영향"),
-    ("q7_reason", "Q6. 일자리 영향에 대한 이유"),
+    ("q3_impact", "Q3. AI의 사회적 영향"),
+    ("q3_impact_other", "Q3. 기타 의견"),
 
-    ("q8_importance", "Q7. 취업 시 AI 활용 능력의 중요성"),
+    ("q4_importance", "Q4. AI 활용 능력의 중요성"),
 
-    ("q9_intent", "Q8. AI 활동 참여 의향"),
-    ("q9_reason", "Q8. 참여 이유"),
-    ("q9_field", "Q8. 희망 경험 분야"),
+    ("q5_learning", "Q5. AI 교육 및 프로젝트 학습 희망 분야"),
+    ("q5_learning_other", "Q5. 기타 학습 희망 분야"),
 
-    ("q10_opinion", "Q9. AI 교육 및 프로젝트에 대한 의견"),
+    ("q6_intent", "Q6. 교육 및 프로젝트 참여 의향"),
+
+    ("q7_opinion", "Q7. 자유 의견"),
 ]
 
 
@@ -106,113 +104,130 @@ QUESTIONS = [
 # =========================================================
 
 ALLOWED_CHOICES = {
-    "q1": [
-        "매우 긍정적이다",
-        "긍정적인 편이다",
-        "보통이다",
-        "부정적인 편이다",
-        "매우 부정적이다",
-        "별다른 생각이 없다"
-    ],
 
-    "q2_use": [
-        "현재 사용하고 있다",
-        "사용한 적은 있지만 현재는 사용하지 않는다",
-        "사용해 본 적이 없다"
-    ],
-
-    "q2_frequency": [
-        "거의 매일",
-        "주 3~4회",
-        "주 1~2회",
-        "월 1~3회",
-        "필요할 때만 사용"
-    ],
-
-    "q3_purpose": [
-        "정보 검색 및 자료 조사",
-        "문서 작성 및 요약",
-        "업무 효율화",
-        "코딩 및 프로그램 제작",
-        "학습 및 자기계발",
-        "이미지 및 콘텐츠 제작",
-        "번역 및 외국어",
+    "q1_perception": [
+        "매우 긍정적이며 미래에 큰 도움이 될 것 같다",
+        "긍정적이며 다양한 분야에서 활용될 것 같다",
+        "기대와 우려가 모두 존재한다",
+        "일자리 감소 및 인간의 역할 축소가 우려된다",
+        "개인정보 및 정보 신뢰성 문제가 우려된다",
+        "아직 AI에 대해 잘 모르거나 판단하기 어렵다",
         "기타"
     ],
 
-    "q4_trust": [
-        "전혀 신뢰하지 않는다",
-        "별로 신뢰하지 않는다",
+    "q2_frequency": [
+        "매일 사용한다",
+        "주 3~4회 사용한다",
+        "주 1~2회 사용한다",
+        "가끔 사용한다",
+        "사용해 본 적은 있지만 현재는 사용하지 않는다",
+        "사용해 본 적이 없다"
+    ],
+
+    "q2_purpose": [
+        "정보 검색 및 자료 조사",
+        "문서 작성 및 요약",
+        "업무 및 학습 보조",
+        "코딩 및 프로그램 개발",
+        "이미지·영상·콘텐츠 제작",
+        "데이터 분석 및 업무 자동화",
+        "아이디어 및 기획",
+        "기타",
+        "아직 활용 목적이 없다"
+    ],
+
+    "q3_impact": [
+        "업무 자동화로 생산성과 효율성이 높아질 것이다",
+        "AI를 활용하는 사람과 그렇지 않은 사람의 경쟁력 차이가 커질 것이다",
+        "기존 일자리와 직업이 AI로 대체될 것이다",
+        "AI와 인간이 협업하는 새로운 업무 형태가 확대될 것이다",
+        "AI를 활용한 새로운 직업과 사업 기회가 증가할 것이다",
+        "교육과 학습 방식이 크게 변화할 것이다",
+        "개인정보 및 AI 결과물의 신뢰성 문제가 커질 것이다",
+        "사회 전반에 긍정적인 변화보다 부정적인 영향이 클 것이다",
+        "아직 AI가 사회에 미칠 영향을 판단하기 어렵다",
+        "기타"
+    ],
+
+    "q4_importance": [
+        "매우 중요하다",
+        "중요한 편이다",
         "보통이다",
-        "어느 정도 신뢰한다",
-        "매우 신뢰한다"
+        "별로 중요하지 않다",
+        "전혀 중요하지 않다"
     ],
 
-    "q5_workplace": [
-        "매우 적극적으로 활용한다",
-        "어느 정도 활용한다",
-        "일부 업무에서만 활용한다",
-        "거의 활용하지 않는다",
-        "전혀 활용하지 않는다",
-        "잘 모르겠다"
+    "q5_learning": [
+        "ChatGPT, Gemini 등 AI 도구의 실전 활용법",
+        "AI를 활용한 업무 자동화",
+        "데이터 분석 및 업무 효율화",
+        "코딩 없이 서비스 및 시스템 만들기",
+        "AI를 활용한 콘텐츠 제작",
+        "취업 포트폴리오 제작",
+        "기업 업무 문제 해결 프로젝트",
+        "기타"
     ],
 
-    "q6_news": [
-        "긍정적인 뉴스와 부정적인 뉴스를 모두 접했다",
-        "긍정적인 뉴스만 접했다",
-        "부정적인 뉴스만 접했다",
-        "관련 뉴스를 접한 기억이 없다"
-    ],
-
-    "q7_impact": [
-        "기존 일자리가 상당 부분 감소할 것이다",
-        "일부 직무가 대체되지만 새로운 직무도 생길 것이다",
-        "기존 업무의 효율성이 높아질 것이다",
-        "새로운 산업과 일자리가 더 많이 만들어질 것이다",
-        "큰 영향은 없을 것이다",
-        "잘 모르겠다"
-    ],
-
-    "q8_importance": [
-        "매우 중요해질 것이다",
-        "어느 정도 중요해질 것이다",
-        "현재와 비슷할 것이다",
-        "별로 중요하지 않을 것이다",
-        "전혀 중요하지 않을 것이다"
-    ],
-
-    "q9_intent": [
+    "q6_intent": [
         "적극적으로 참여하고 싶다",
-        "기회가 있다면 참여하고 싶다",
-        "구체적인 내용에 따라 결정하겠다",
-        "별로 관심이 없다",
-        "참여할 의향이 없다"
+        "관심이 있으며 구체적인 내용을 보고 결정하고 싶다",
+        "무료라면 참여하고 싶다",
+        "시간과 비용에 따라 결정하고 싶다",
+        "현재는 참여 의향이 없다"
     ]
 }
 
+
+# 필수 단일 선택 문항
+
 REQUIRED_FIELDS = [
-    "q1",
-    "q2_use",
-    "q4_trust",
-    "q5_workplace",
-    "q6_news",
-    "q7_impact",
-    "q8_importance",
-    "q9_intent"
+    "q2_frequency",
+    "q4_importance",
+    "q6_intent"
 ]
 
 
-PURPOSE_LIMIT = 8
+# 필수 복수 선택 문항
+
+REQUIRED_MULTI_FIELDS = [
+    "q1_perception",
+    "q2_purpose",
+    "q3_impact",
+    "q5_learning"
+]
+
+
+# 복수 선택 최대 개수
+
+MULTI_LIMITS = {
+    "q1_perception": 7,
+    "q2_purpose": 9,
+    "q3_impact": 10,
+    "q5_learning": 8
+}
+
+
+# 텍스트 입력 제한
 
 TEXT_LIMITS = {
-    "q3_other": 500,
-    "q6_positive": 2000,
-    "q6_negative": 2000,
-    "q7_reason": 2000,
-    "q9_reason": 2000,
-    "q9_field": 1000,
-    "q10_opinion": 3000
+    "q1_perception_other": 300,
+    "q2_purpose_other": 300,
+    "q3_impact_other": 300,
+    "q5_learning_other": 300,
+    "q7_opinion": 3000
 }
+
+
+# 개인정보 선택지
+
+ALLOWED_AGES = [
+    "10대",
+    "20대",
+    "30대",
+    "40대",
+    "50대",
+    "60대 이상"
+]
 
 
 # =========================================================
@@ -223,7 +238,9 @@ class DBConnection:
 
     def __init__(self, con):
         self.con = con
-        self.cur = con.cursor(cursor_factory=DictCursor)
+        self.cur = con.cursor(
+            cursor_factory=DictCursor
+        )
 
     def execute(self, sql, params=None):
         self.cur.execute(sql, params or ())
@@ -246,6 +263,7 @@ def connect():
     try:
         with raw:
             yield db
+
     finally:
         db.close()
         raw.close()
@@ -253,6 +271,7 @@ def connect():
 
 # =========================================================
 # DB 테이블 생성
+# 기존 테이블 및 데이터 유지
 # =========================================================
 
 def init_db():
@@ -303,7 +322,10 @@ def protect_posts():
 
     if request.method == "POST":
 
-        supplied = request.form.get("csrf_token", "")
+        supplied = request.form.get(
+            "csrf_token", ""
+        )
+
         expected = session.get("csrf", "")
 
         if (
@@ -345,6 +367,7 @@ def security_headers(response):
     )
 
     if request.is_secure:
+
         response.headers.setdefault(
             "Strict-Transport-Security",
             "max-age=31536000; includeSubDomains"
@@ -363,8 +386,12 @@ def admin_only(fn):
     def wrapped(*args, **kwargs):
 
         if not session.get("admin"):
+
             return redirect(
-                url_for("login", next=request.path)
+                url_for(
+                    "login",
+                    next=request.path
+                )
             )
 
         return fn(*args, **kwargs)
@@ -408,7 +435,7 @@ def attach_device_cookie(response, device_id):
 
 
 # =========================================================
-# 응답값 검증
+# 텍스트 검증
 # =========================================================
 
 def clean_text(form, key):
@@ -418,6 +445,7 @@ def clean_text(form, key):
     limit = TEXT_LIMITS.get(key, 3000)
 
     if len(value) > limit:
+
         raise ValueError(
             f"{key} 항목은 {limit}자 이내로 입력해 주세요."
         )
@@ -425,108 +453,218 @@ def clean_text(form, key):
     return value
 
 
+# =========================================================
+# 개인정보 검증
+# 개인정보 입력은 선택사항
+# =========================================================
+
 def validate_respondent_info(form):
 
     name = form.get("name", "").strip()
-    age_text = form.get("age", "").strip()
+    age = form.get("age", "").strip()
     phone = form.get("phone", "").strip()
-    consent = form.get("privacy_consent", "")
 
-    if not name:
-        return None, "이름을 입력해 주세요."
+    privacy_consent = (
+        form.get("privacy_consent") == "yes"
+    )
 
-    if len(name) > 30:
-        return None, "이름은 30자 이내로 입력해 주세요."
+    education_consent = (
+        form.get("education_consent") == "yes"
+    )
 
-    if not age_text.isdigit():
-        return None, "나이를 숫자로 입력해 주세요."
+    if len(name) > 50:
+        return None, "이름은 50자 이내로 입력해 주세요."
 
-    age = int(age_text)
-
-    if age < 1 or age > 120:
-        return None, "나이는 1~120 사이로 입력해 주세요."
+    if age and age not in ALLOWED_AGES:
+        return None, "연령대 선택이 올바르지 않습니다."
 
     phone_digits = re.sub(r"\D", "", phone)
 
-    if not 9 <= len(phone_digits) <= 15:
+    if phone and not 9 <= len(phone_digits) <= 15:
         return None, "연락처를 올바르게 입력해 주세요."
 
-    if consent != "yes":
+    has_personal_info = bool(
+        name or age or phone
+    )
+
+    # 개인정보를 입력했으면 개인정보 동의 필요
+    if has_personal_info and not privacy_consent:
+
         return None, (
-            "개인정보 수집 및 이용에 동의해야 제출할 수 있습니다."
+            "개인정보를 입력하려면 개인정보 수집 및 이용에 동의해야 합니다. "
+            "동의하지 않으려면 개인정보 입력란을 비워 주세요."
         )
 
+    # 안내 수신 동의에는 연락처 및 개인정보 동의 필요
+    if education_consent:
+
+        if not privacy_consent:
+            return None, (
+                "교육 안내를 받으려면 개인정보 수집 및 이용에도 동의해야 합니다."
+            )
+
+        if not phone:
+            return None, (
+                "교육 안내 수신을 위해 연락처를 입력해 주세요."
+            )
+
     return {
-        "name": name,
-        "age": age,
-        "phone": phone,
-        "privacy_consent": "동의"
+        "name": name if privacy_consent else "",
+        "age": age if privacy_consent else "",
+        "phone": phone if privacy_consent else "",
+        "privacy_consent": (
+            "동의" if privacy_consent else "미동의"
+        ),
+        "education_consent": (
+            "동의" if education_consent else "미동의"
+        )
     }, None
 
+
+# =========================================================
+# 단일 선택 검증
+# =========================================================
+
+def validate_single_choice(form, key):
+
+    value = form.get(key, "").strip()
+
+    if not value:
+        raise ValueError(
+            "필수 문항에 답변해 주세요."
+        )
+
+    if value not in ALLOWED_CHOICES[key]:
+
+        raise ValueError(
+            "유효하지 않은 선택지가 포함되어 있습니다."
+        )
+
+    return value
+
+
+# =========================================================
+# 복수 선택 검증
+# =========================================================
+
+def validate_multiple_choice(form, key):
+
+    values = form.getlist(key)
+
+    allowed = ALLOWED_CHOICES[key]
+    limit = MULTI_LIMITS[key]
+
+    if not values:
+
+        raise ValueError(
+            "필수 문항의 선택 항목을 하나 이상 선택해 주세요."
+        )
+
+    if len(values) > limit:
+
+        raise ValueError(
+            "선택 가능한 항목 수를 초과했습니다."
+        )
+
+    if len(values) != len(set(values)):
+
+        raise ValueError(
+            "중복 선택 항목이 포함되어 있습니다."
+        )
+
+    if any(value not in allowed for value in values):
+
+        raise ValueError(
+            "유효하지 않은 선택지가 포함되어 있습니다."
+        )
+
+    return values
+
+
+# =========================================================
+# 설문 응답값 검증
+# 신규 Q1~Q7 구조
+# =========================================================
 
 def validate_survey(form):
 
     a = {}
 
-    # 객관식 필수 문항
-    for key in REQUIRED_FIELDS:
+    # -----------------------------------------------------
+    # Q1 AI 인식
+    # -----------------------------------------------------
 
-        value = form.get(key, "").strip()
+    a["q1_perception"] = validate_multiple_choice(
+        form, "q1_perception"
+    )
 
-        if not value:
-            raise ValueError("필수 문항에 답변해 주세요.")
+    a["q1_perception_other"] = clean_text(
+        form, "q1_perception_other"
+    )
 
-        if value not in ALLOWED_CHOICES[key]:
-            raise ValueError(
-                "유효하지 않은 선택지가 포함되어 있습니다."
-            )
+    # -----------------------------------------------------
+    # Q2 AI 사용 빈도 및 목적
+    # -----------------------------------------------------
 
-        a[key] = value
+    a["q2_frequency"] = validate_single_choice(
+        form, "q2_frequency"
+    )
 
-    # Q2 조건부 문항
-    usage = a["q2_use"]
+    a["q2_purpose"] = validate_multiple_choice(
+        form, "q2_purpose"
+    )
 
-    if usage == "사용해 본 적이 없다":
+    a["q2_purpose_other"] = clean_text(
+        form, "q2_purpose_other"
+    )
 
-        a["q2_frequency"] = ""
-        a["q3_purpose"] = []
-        a["q3_other"] = ""
+    # -----------------------------------------------------
+    # Q3 AI의 사회적 영향
+    # -----------------------------------------------------
 
-    else:
+    a["q3_impact"] = validate_multiple_choice(
+        form, "q3_impact"
+    )
 
-        frequency = form.get(
-            "q2_frequency", ""
-        ).strip()
+    a["q3_impact_other"] = clean_text(
+        form, "q3_impact_other"
+    )
 
-        if frequency not in ALLOWED_CHOICES["q2_frequency"]:
-            raise ValueError(
-                "Q2-1 사용 빈도를 선택해 주세요."
-            )
+    # -----------------------------------------------------
+    # Q4 AI 활용 능력의 중요성
+    # -----------------------------------------------------
 
-        purposes = form.getlist("q3_purpose")
+    a["q4_importance"] = validate_single_choice(
+        form, "q4_importance"
+    )
 
-        if len(purposes) > PURPOSE_LIMIT:
-            raise ValueError(
-                "Q2-2 선택 항목을 확인해 주세요."
-            )
+    # -----------------------------------------------------
+    # Q5 AI 교육 및 프로젝트 학습 희망 분야
+    # -----------------------------------------------------
 
-        if any(
-            p not in ALLOWED_CHOICES["q3_purpose"]
-            for p in purposes
-        ):
-            raise ValueError(
-                "Q2-2에 유효하지 않은 항목이 포함되어 있습니다."
-            )
+    a["q5_learning"] = validate_multiple_choice(
+        form, "q5_learning"
+    )
 
-        a["q2_frequency"] = frequency
-        a["q3_purpose"] = purposes
-        a["q3_other"] = clean_text(form, "q3_other")
+    a["q5_learning_other"] = clean_text(
+        form, "q5_learning_other"
+    )
 
-    # 선택형이 아닌 서술형 문항
-    for key in TEXT_LIMITS:
+    # -----------------------------------------------------
+    # Q6 교육 및 프로젝트 참여 의향
+    # -----------------------------------------------------
 
-        if key not in a:
-            a[key] = clean_text(form, key)
+    a["q6_intent"] = validate_single_choice(
+        form, "q6_intent"
+    )
+
+    # -----------------------------------------------------
+    # Q7 자유 의견
+    # -----------------------------------------------------
+
+    a["q7_opinion"] = clean_text(
+        form, "q7_opinion"
+    )
 
     return a
 
@@ -538,7 +676,9 @@ def validate_survey(form):
 @app.get("/")
 def home():
 
-    return redirect(url_for("take_survey"))
+    return redirect(
+        url_for("take_survey")
+    )
 
 
 # =========================================================
@@ -549,20 +689,28 @@ def home():
 def take_survey():
 
     device_id = get_device_id()
+
     new_device = not device_id
 
     if new_device:
+
         device_id = secrets.token_urlsafe(32)
+
+    # -----------------------------------------------------
+    # 설문 공개 여부 및 기존 응답 확인
+    # -----------------------------------------------------
 
     with connect() as con:
 
-        active = con.execute(
+        setting = con.execute(
             """
             SELECT active
             FROM survey_settings
             WHERE id=1
             """
-        ).fetchone()["active"]
+        ).fetchone()
+
+        active = setting["active"]
 
         prior = None
 
@@ -577,6 +725,10 @@ def take_survey():
                 (device_hash(device_id),)
             ).fetchone()
 
+    # -----------------------------------------------------
+    # 설문 종료
+    # -----------------------------------------------------
+
     if not active:
 
         response = make_response(
@@ -587,10 +739,16 @@ def take_survey():
             )
         )
 
-        return (
-            attach_device_cookie(response, device_id)
-            if new_device else response
-        )
+        if new_device:
+            attach_device_cookie(
+                response, device_id
+            )
+
+        return response
+
+    # -----------------------------------------------------
+    # 이미 참여한 기기
+    # -----------------------------------------------------
 
     if prior:
 
@@ -602,10 +760,12 @@ def take_survey():
             )
         )
 
-        return (
-            attach_device_cookie(response, device_id)
-            if new_device else response
-        )
+        if new_device:
+            attach_device_cookie(
+                response, device_id
+            )
+
+        return response
 
     # -----------------------------------------------------
     # POST: 설문 제출
@@ -613,16 +773,20 @@ def take_survey():
 
     if request.method == "POST":
 
+        # 최초 방문 기기의 쿠키 발급
         if new_device:
 
             response = make_response(
-                redirect(url_for("take_survey"))
+                redirect(
+                    url_for("take_survey")
+                )
             )
 
             return attach_device_cookie(
                 response, device_id
             )
 
+        # 개인정보 검증
         respondent, error = validate_respondent_info(
             request.form
         )
@@ -635,9 +799,12 @@ def take_survey():
                 render_template("survey.html")
             )
 
+        # 설문 검증
         try:
 
-            a = validate_survey(request.form)
+            answers = validate_survey(
+                request.form
+            )
 
         except ValueError as e:
 
@@ -647,9 +814,13 @@ def take_survey():
                 render_template("survey.html")
             )
 
-        a.update(respondent)
+        # 개인정보 및 동의 정보 결합
+        answers.update(respondent)
 
+        # -------------------------------------------------
         # PostgreSQL 저장
+        # -------------------------------------------------
+
         try:
 
             with connect() as con:
@@ -671,7 +842,7 @@ def take_survey():
                         ),
 
                         json.dumps(
-                            a,
+                            answers,
                             ensure_ascii=False
                         )
                     )
@@ -703,10 +874,13 @@ def take_survey():
         render_template("survey.html")
     )
 
-    return (
-        attach_device_cookie(response, device_id)
-        if new_device else response
-    )
+    if new_device:
+
+        attach_device_cookie(
+            response, device_id
+        )
+
+    return response
 
 
 # =========================================================
@@ -735,7 +909,17 @@ def login():
             session["admin"] = True
             session["csrf"] = secrets.token_urlsafe(32)
 
-            return redirect(url_for("dashboard"))
+            next_url = request.args.get("next", "")
+
+            if (
+                next_url.startswith("/")
+                and not next_url.startswith("//")
+            ):
+                return redirect(next_url)
+
+            return redirect(
+                url_for("dashboard")
+            )
 
         flash(
             "비밀번호가 올바르지 않거나 서버 비밀번호가 설정되지 않았습니다."
@@ -753,17 +937,22 @@ def logout():
 
     session.clear()
 
-    return redirect(url_for("login"))
+    return redirect(
+        url_for("login")
+    )
 
 
 # =========================================================
 # 관리자 대시보드
 # =========================================================
 
-
 @app.route("/admin", methods=["GET", "POST"])
 @admin_only
 def dashboard():
+
+    # -----------------------------------------------------
+    # 설문 공개 상태 변경
+    # -----------------------------------------------------
 
     if request.method == "POST":
 
@@ -772,6 +961,7 @@ def dashboard():
         )
 
         with connect() as con:
+
             con.execute(
                 """
                 UPDATE survey_settings
@@ -781,7 +971,13 @@ def dashboard():
                 (active,)
             )
 
-        flash("설문 공개 상태를 변경했습니다.")
+        flash(
+            "설문 공개 상태를 변경했습니다."
+        )
+
+    # -----------------------------------------------------
+    # 통계 및 응답 조회
+    # -----------------------------------------------------
 
     with connect() as con:
 
@@ -817,11 +1013,17 @@ def dashboard():
             """
         ).fetchall()
 
+    # -----------------------------------------------------
+    # 응답 데이터 변환
+    # -----------------------------------------------------
+
     response_list = []
 
     for row in rows:
 
-        answers = json.loads(row["answers"])
+        answers = json.loads(
+            row["answers"]
+        )
 
         response_list.append({
             "id": row["id"],
@@ -870,14 +1072,18 @@ def delete_response(response_id):
 
     else:
 
-        flash("삭제할 응답 데이터를 찾을 수 없습니다.")
+        flash(
+            "삭제할 응답 데이터를 찾을 수 없습니다."
+        )
 
-    return redirect(url_for("dashboard"))
-
+    return redirect(
+        url_for("dashboard")
+    )
 
 
 # =========================================================
 # Excel 다운로드
+# 신규 Q1~Q7 구조
 # =========================================================
 
 @app.get("/admin/export")
@@ -906,41 +1112,61 @@ def export():
 
     ws.append(headers)
 
-    for c in ws[1]:
+    # -----------------------------------------------------
+    # 헤더 디자인
+    # -----------------------------------------------------
 
-        c.font = Font(
+    for cell in ws[1]:
+
+        cell.font = Font(
             bold=True,
             color="FFFFFF"
         )
 
-        c.fill = PatternFill(
+        cell.fill = PatternFill(
             "solid",
             fgColor="263B63"
         )
 
-        c.alignment = Alignment(
+        cell.alignment = Alignment(
             wrap_text=True,
             vertical="center"
         )
 
-    for r in rows:
+    ws.row_dimensions[1].height = 32
 
-        a = json.loads(r["answers"])
+    # -----------------------------------------------------
+    # 응답 데이터 입력
+    # -----------------------------------------------------
 
-        vals = [r["submitted_at"]]
+    for row in rows:
+
+        answers = json.loads(
+            row["answers"]
+        )
+
+        values = [
+            row["submitted_at"]
+        ]
 
         for key, _ in QUESTIONS:
 
-            value = a.get(key, "")
+            value = answers.get(key, "")
 
             if isinstance(value, list):
+
                 value = ", ".join(value)
 
-            vals.append(value)
+            values.append(value)
 
-        ws.append(vals)
+        ws.append(values)
+
+    # -----------------------------------------------------
+    # Excel 서식
+    # -----------------------------------------------------
 
     ws.freeze_panes = "A2"
+
     ws.auto_filter.ref = ws.dimensions
 
     for col in ws.columns:
@@ -951,29 +1177,34 @@ def export():
             max(
                 14,
                 max(
-                    len(str(c.value or ""))
-                    for c in col
+                    len(str(cell.value or ""))
+                    for cell in col
                 ) + 2
             ),
-            38
+            45
         )
 
     for row in ws.iter_rows(min_row=2):
 
-        for c in row:
+        for cell in row:
 
-            c.alignment = Alignment(
+            cell.alignment = Alignment(
                 vertical="top",
                 wrap_text=True
             )
 
-    out = BytesIO()
+    # -----------------------------------------------------
+    # 파일 생성 및 다운로드
+    # -----------------------------------------------------
 
-    wb.save(out)
-    out.seek(0)
+    output = BytesIO()
+
+    wb.save(output)
+
+    output.seek(0)
 
     return send_file(
-        out,
+        output,
         as_attachment=True,
         download_name="AI_survey_results.xlsx",
         mimetype=(
@@ -990,7 +1221,9 @@ def export():
 @app.get("/health")
 def health():
 
-    return {"status": "ok"}, 200
+    return {
+        "status": "ok"
+    }, 200
 
 
 # =========================================================
@@ -1007,5 +1240,7 @@ if __name__ == "__main__":
     serve(
         app,
         host="0.0.0.0",
-        port=int(os.environ.get("PORT", "5000"))
+        port=int(
+            os.environ.get("PORT", "5000")
+        )
     )
