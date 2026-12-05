@@ -31,11 +31,8 @@ from openpyxl.styles import Font, PatternFill, Alignment
 DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 
 if not DATABASE_URL:
-    raise RuntimeError(
-        "DATABASE_URL 환경변수가 설정되지 않았습니다."
-    )
+    raise RuntimeError("DATABASE_URL 환경변수가 설정되지 않았습니다.")
 
-# Render 연결 주소 호환 처리
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace(
         "postgres://", "postgresql://", 1
@@ -49,9 +46,7 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "")
 
 if not app.secret_key:
-    raise RuntimeError(
-        "FLASK_SECRET_KEY 환경변수가 설정되지 않았습니다."
-    )
+    raise RuntimeError("FLASK_SECRET_KEY 환경변수가 설정되지 않았습니다.")
 
 app.wsgi_app = ProxyFix(
     app.wsgi_app,
@@ -71,7 +66,8 @@ app.config.update(
 
 
 # =========================================================
-# Excel 출력 항목
+# 설문 항목 및 Excel 출력
+# 내부 저장 키는 기존 데이터 호환을 위해 유지
 # =========================================================
 
 QUESTIONS = [
@@ -80,31 +76,148 @@ QUESTIONS = [
     ("phone", "연락처"),
     ("privacy_consent", "개인정보 수집·이용 동의"),
 
-    ("q1", "1 AI 인식"),
-    ("q2_use", "2 사용 여부"),
-    ("q2_frequency", "2-1 사용 빈도"),
-    ("q3_purpose", "2-2 사용 목적"),
-    ("q3_other", "기타 사용 목적"),
-    ("q4_trust", "3 답변 신뢰도"),
-    ("q5_workplace", "4 직장 내 활용"),
-    ("q6_news", "5 뉴스 경험"),
-    ("q6_positive", "5-1 긍정 사례"),
-    ("q6_negative", "5-2 부정 사례"),
-    ("q7_impact", "6 일자리 영향"),
-    ("q7_reason", "6-1 이유"),
-    ("q8_importance", "7 취업 중요도"),
-    ("q9_intent", "8 참여 의향"),
-    ("q9_reason", "8-1 참여 이유"),
-    ("q9_field", "8-2 희망 분야"),
-    ("q10_opinion", "9 추가 의견"),
+    ("q1", "Q1. AI에 대한 인식"),
+    ("q2_use", "Q2. AI 사용 여부"),
+    ("q2_frequency", "Q2-1. AI 사용 빈도"),
+    ("q3_purpose", "Q2-2. AI 사용 목적"),
+    ("q3_other", "Q2-2. 기타 사용 목적"),
+
+    ("q4_trust", "Q3. AI 답변 신뢰도"),
+    ("q5_workplace", "Q4. 직장 및 업계의 AI 활용"),
+    ("q6_news", "Q5. AI 관련 뉴스 경험"),
+    ("q6_positive", "Q5. 긍정적인 사례"),
+    ("q6_negative", "Q5. 부정적인 사례"),
+
+    ("q7_impact", "Q6. AI의 일자리 영향"),
+    ("q7_reason", "Q6. 일자리 영향에 대한 이유"),
+
+    ("q8_importance", "Q7. 취업 시 AI 활용 능력의 중요성"),
+
+    ("q9_intent", "Q8. AI 활동 참여 의향"),
+    ("q9_reason", "Q8. 참여 이유"),
+    ("q9_field", "Q8. 희망 경험 분야"),
+
+    ("q10_opinion", "Q9. AI 교육 및 프로젝트에 대한 의견"),
 ]
+
+
+# =========================================================
+# 선택지 검증
+# =========================================================
+
+ALLOWED_CHOICES = {
+    "q1": [
+        "매우 긍정적이다",
+        "긍정적인 편이다",
+        "보통이다",
+        "부정적인 편이다",
+        "매우 부정적이다",
+        "별다른 생각이 없다"
+    ],
+
+    "q2_use": [
+        "현재 사용하고 있다",
+        "사용한 적은 있지만 현재는 사용하지 않는다",
+        "사용해 본 적이 없다"
+    ],
+
+    "q2_frequency": [
+        "거의 매일",
+        "주 3~4회",
+        "주 1~2회",
+        "월 1~3회",
+        "필요할 때만 사용"
+    ],
+
+    "q3_purpose": [
+        "정보 검색 및 자료 조사",
+        "문서 작성 및 요약",
+        "업무 효율화",
+        "코딩 및 프로그램 제작",
+        "학습 및 자기계발",
+        "이미지 및 콘텐츠 제작",
+        "번역 및 외국어",
+        "기타"
+    ],
+
+    "q4_trust": [
+        "전혀 신뢰하지 않는다",
+        "별로 신뢰하지 않는다",
+        "보통이다",
+        "어느 정도 신뢰한다",
+        "매우 신뢰한다"
+    ],
+
+    "q5_workplace": [
+        "매우 적극적으로 활용한다",
+        "어느 정도 활용한다",
+        "일부 업무에서만 활용한다",
+        "거의 활용하지 않는다",
+        "전혀 활용하지 않는다",
+        "잘 모르겠다"
+    ],
+
+    "q6_news": [
+        "긍정적인 뉴스와 부정적인 뉴스를 모두 접했다",
+        "긍정적인 뉴스만 접했다",
+        "부정적인 뉴스만 접했다",
+        "관련 뉴스를 접한 기억이 없다"
+    ],
+
+    "q7_impact": [
+        "기존 일자리가 상당 부분 감소할 것이다",
+        "일부 직무가 대체되지만 새로운 직무도 생길 것이다",
+        "기존 업무의 효율성이 높아질 것이다",
+        "새로운 산업과 일자리가 더 많이 만들어질 것이다",
+        "큰 영향은 없을 것이다",
+        "잘 모르겠다"
+    ],
+
+    "q8_importance": [
+        "매우 중요해질 것이다",
+        "어느 정도 중요해질 것이다",
+        "현재와 비슷할 것이다",
+        "별로 중요하지 않을 것이다",
+        "전혀 중요하지 않을 것이다"
+    ],
+
+    "q9_intent": [
+        "적극적으로 참여하고 싶다",
+        "기회가 있다면 참여하고 싶다",
+        "구체적인 내용에 따라 결정하겠다",
+        "별로 관심이 없다",
+        "참여할 의향이 없다"
+    ]
+}
+
+REQUIRED_FIELDS = [
+    "q1",
+    "q2_use",
+    "q4_trust",
+    "q5_workplace",
+    "q6_news",
+    "q7_impact",
+    "q8_importance",
+    "q9_intent"
+]
+
+
+PURPOSE_LIMIT = 8
+
+TEXT_LIMITS = {
+    "q3_other": 500,
+    "q6_positive": 2000,
+    "q6_negative": 2000,
+    "q7_reason": 2000,
+    "q9_reason": 2000,
+    "q9_field": 1000,
+    "q10_opinion": 3000
+}
 
 
 # =========================================================
 # PostgreSQL 연결
 # =========================================================
-
-
 
 class DBConnection:
 
@@ -136,7 +249,6 @@ def connect():
     finally:
         db.close()
         raw.close()
-
 
 
 # =========================================================
@@ -296,8 +408,22 @@ def attach_device_cookie(response, device_id):
 
 
 # =========================================================
-# 입력값 검증
+# 응답값 검증
 # =========================================================
+
+def clean_text(form, key):
+
+    value = form.get(key, "").strip()
+
+    limit = TEXT_LIMITS.get(key, 3000)
+
+    if len(value) > limit:
+        raise ValueError(
+            f"{key} 항목은 {limit}자 이내로 입력해 주세요."
+        )
+
+    return value
+
 
 def validate_respondent_info(form):
 
@@ -336,6 +462,73 @@ def validate_respondent_info(form):
         "phone": phone,
         "privacy_consent": "동의"
     }, None
+
+
+def validate_survey(form):
+
+    a = {}
+
+    # 객관식 필수 문항
+    for key in REQUIRED_FIELDS:
+
+        value = form.get(key, "").strip()
+
+        if not value:
+            raise ValueError("필수 문항에 답변해 주세요.")
+
+        if value not in ALLOWED_CHOICES[key]:
+            raise ValueError(
+                "유효하지 않은 선택지가 포함되어 있습니다."
+            )
+
+        a[key] = value
+
+    # Q2 조건부 문항
+    usage = a["q2_use"]
+
+    if usage == "사용해 본 적이 없다":
+
+        a["q2_frequency"] = ""
+        a["q3_purpose"] = []
+        a["q3_other"] = ""
+
+    else:
+
+        frequency = form.get(
+            "q2_frequency", ""
+        ).strip()
+
+        if frequency not in ALLOWED_CHOICES["q2_frequency"]:
+            raise ValueError(
+                "Q2-1 사용 빈도를 선택해 주세요."
+            )
+
+        purposes = form.getlist("q3_purpose")
+
+        if len(purposes) > PURPOSE_LIMIT:
+            raise ValueError(
+                "Q2-2 선택 항목을 확인해 주세요."
+            )
+
+        if any(
+            p not in ALLOWED_CHOICES["q3_purpose"]
+            for p in purposes
+        ):
+            raise ValueError(
+                "Q2-2에 유효하지 않은 항목이 포함되어 있습니다."
+            )
+
+        a["q2_frequency"] = frequency
+        a["q3_purpose"] = purposes
+        a["q3_other"] = clean_text(form, "q3_other")
+
+    # 선택형이 아닌 서술형 문항
+    for key in TEXT_LIMITS:
+
+        if key not in a:
+            a[key] = clean_text(form, key)
+
+    return a
 
 
 # =========================================================
@@ -442,99 +635,19 @@ def take_survey():
                 render_template("survey.html")
             )
 
-        a = {
+        try:
 
-            "q1": request.form.get("q1", ""),
+            a = validate_survey(request.form)
 
-            "q2_use": request.form.get("q2_use", ""),
+        except ValueError as e:
 
-            "q2_frequency": request.form.get(
-                "q2_frequency", ""
-            ),
-
-            "q3_purpose": request.form.getlist(
-                "q3_purpose"
-            ),
-
-            "q3_other": request.form.get(
-                "q3_other", ""
-            ).strip(),
-
-            "q4_trust": request.form.get(
-                "q4_trust", ""
-            ),
-
-            "q5_workplace": request.form.get(
-                "q5_workplace", ""
-            ),
-
-            "q6_news": request.form.get(
-                "q6_news", ""
-            ),
-
-            "q6_positive": request.form.get(
-                "q6_positive", ""
-            ).strip(),
-
-            "q6_negative": request.form.get(
-                "q6_negative", ""
-            ).strip(),
-
-            "q7_impact": request.form.get(
-                "q7_impact", ""
-            ),
-
-            "q7_reason": request.form.get(
-                "q7_reason", ""
-            ).strip(),
-
-            "q8_importance": request.form.get(
-                "q8_importance", ""
-            ),
-
-            "q9_intent": request.form.get(
-                "q9_intent", ""
-            ),
-
-            "q9_reason": request.form.get(
-                "q9_reason", ""
-            ).strip(),
-
-            "q9_field": request.form.get(
-                "q9_field", ""
-            ).strip(),
-
-            "q10_opinion": request.form.get(
-                "q10_opinion", ""
-            ).strip(),
-        }
-
-        a.update(respondent)
-
-        required = [
-            "q1",
-            "q2_use",
-            "q4_trust",
-            "q5_workplace",
-            "q6_news",
-            "q7_impact",
-            "q8_importance",
-            "q9_intent"
-        ]
-
-        if any(not a.get(k) for k in required):
-
-            flash("필수 문항을 확인해 주세요.")
+            flash(str(e))
 
             return make_response(
                 render_template("survey.html")
             )
 
-        if a["q2_use"] == "사용해 본 적이 없다":
-
-            a["q2_frequency"] = ""
-            a["q3_purpose"] = []
-            a["q3_other"] = ""
+        a.update(respondent)
 
         # PostgreSQL 저장
         try:
